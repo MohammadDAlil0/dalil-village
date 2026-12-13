@@ -6,9 +6,10 @@ find your way to Mohammad's work. "Dalil" (دليل) means guide.
 **Play:** https://mohammaddalil0.github.io/dalil-village/ · **Read instead:**
 https://mohammaddalil0.github.io/dalil-village/directory/
 
-The residents stand for Mohammad's crew of Claude helpers, their personality (Saeed), what they did last month (Mike)
-and the builder (Claude). The seven buildings on Work Street open the case studies on
-[Mohammad's portfolio](https://mohammaddalil0.github.io/). The village grows a little every Sunday.
+The residents stand for parts of Mohammad: the personality (Saeed), last month's news (Mike), the crew of Claude
+helpers, the builder (Claude) and a retired helper who plays tawla by the pond (Old Timer). The seven buildings on Work
+Street open the case studies on [Mohammad's portfolio](https://mohammaddalil0.github.io/). It keeps growing, a little
+at a time.
 
 ## Controls
 

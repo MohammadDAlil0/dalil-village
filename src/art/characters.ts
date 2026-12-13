@@ -725,6 +725,60 @@ const COURIER_NOTE = rows(COURIER_A, 11, `
 ..oJjjjjjnwWwo..
 `);
 
+// Old Timer, a retired helper: flat cap, bushy white brows and moustache, a camel cardigan.
+// He sits on a low stool beside the tawla board on the Retired Bench.
+// Idle: blinks, shakes the dice, reaches over to the board.
+const OLD_A = grid(`
+................
+................
+................
+....oooooooo....
+...oxccccccCo...
+..oCCCCCCCCCCo..
+...owsssssswo...
+...owWWssWWwo...
+...ossessesso...
+...orsessesro...
+...osssSSssso...
+...oswwwwwwso...
+....owsSSswo....
+..oovvqqqqvvoo..
+..ovvvqqqqvvvo..
+..ovVvvqqvvVvo..
+..ovVvvvvvvVvo..
+..osvppppppvso..
+.bbSppppppppSbb.
+.bboPPPPPPPPobb.
+.B..oppooppo..B.
+.B..oppooppo..B.
+.B.offfoofffo.B.
+.B..oooooooo..B.
+`);
+const OLD_SHAKE1 = rows(OLD_A, 14, `
+..ovddqqqqvvvo..
+..osssvqqvvVvo..
+..ovSvvvvvvVvo..
+..oovppppppvso..
+.bboppppppppSbb.
+`);
+const OLD_SHAKE2 = rows(OLD_A, 13, `
+..ooddqqqqvvoo..
+..osssqqqqvvvo..
+..ovSvvqqvvVvo..
+..ovvvvvvvvVvo..
+..oovppppppvso..
+.bboppppppppSbb.
+`);
+const OLD_REACH = rows(OLD_A, 12, `
+ooo.owsSSswo....
+sssovvqqqqvvoo..
+Sssvvvqqqqvvvo..
+oooovVvqqvvVvo..
+..ovvvvvvvvVvo..
+..oovppppppvso..
+.bboppppppppSbb.
+`);
+
 const CLAUDE: CharacterArt = {
   w: 16,
   h: 24,
@@ -841,6 +895,20 @@ const COURIER: CharacterArt = {
   idle: loop('aaaabaacaaadddaaba', 260),
 };
 
+const OLD_TIMER: CharacterArt = {
+  w: 16,
+  h: 24,
+  palette: {
+    o: OUTLINE, e: EYE,
+    s: P.skin2, S: '#a66d4b', r: '#d97a6c',
+    w: P.white, W: '#c9c4bb', x: '#8a8f99', c: '#6b707a', C: '#4b4f58',
+    v: '#8c6a4a', V: '#6b4f36', q: '#ece3cf', d: '#f4f1ea',
+    p: '#4b4d57', P: '#383a42', f: '#3b2a20', b: P.wood4, B: P.wood2,
+  },
+  frames: { a: OLD_A, b: blink(OLD_A), c: OLD_SHAKE1, d: OLD_SHAKE2, e: OLD_REACH },
+  idle: loop('aaaaaabaaaacdcdcdeeeaaaabaaa', 230),
+};
+
 export const CHARACTERS: Record<string, CharacterArt> = {
   saeed: SAEED,
   mike: MIKE,
@@ -852,4 +920,5 @@ export const CHARACTERS: Record<string, CharacterArt> = {
   'portfolio-keeper': KEEPER,
   scribe: SCRIBE,
   courier: COURIER,
+  'old-timer': OLD_TIMER,
 };

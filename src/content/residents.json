@@ -1,5 +1,17 @@
 [
   {
+    "id": "old-timer",
+    "name": "Old Timer",
+    "role": "Retired helper, busy at the tawla board",
+    "sprite": "old-timer",
+    "district": "memory-lane",
+    "facing": "down",
+    "pages": [
+      "Ah, a visitor! They call me Old Timer.\nI used to help Mohammad. Now I'm retired, and my only job is this tawla board. Backgammon, to you.",
+      "I play both sides, so I never lose. I never win either.\nPull up a stone. The pond doesn't mind company."
+    ]
+  },
+  {
     "id": "saeed",
     "name": "Saeed",
     "role": "Mohammad's personality, in person",
@@ -9,7 +21,7 @@
     "pages": [
       "Hello, and welcome! أهلاً وسهلاً\nI'm Saeed: Mohammad's middle name, and the personality that comes with it.\nSaeed (سعيد) means happy. I take that seriously.",
       "How Mohammad works, in three points:\n1. Keep it short. Three points beat a long report.\n2. Say it once. If nothing changed, don't say it again.\n3. Before inventing a new way, check how it's already done.",
-      "That's three. Mohammad would stop there, so I will too.\nWell, one more: the agents do the work, but Mohammad presses Publish.\nThe best words are few and point the way: خير الكلام ما قلّ ودلّ"
+      "That's three. Mohammad would stop there, so I will too.\nWell, one more: when in doubt, leave it out.\nThe best words are few and point the way: خير الكلام ما قلّ ودلّ"
     ],
     "links": [
       {
@@ -28,7 +40,7 @@
     "pages": [
       "Ah, a reader! I'm Mike. I read The Monthly Dalil so you don't have to.\nThis issue: 13 Nov to 13 Dec.\nFront page: Mohammad kept porting the catalog API from Python to Go, with the team. Listing pages now get products and filter counts in one round trip.",
       "Business: new \"frequently bought together\" lists for the add-to-bag popup, with an LLM judge checking every pair. Designed and built by Mohammad, now in an A/B test.\nIts case study went live on 13 Dec, so you can read the whole story.",
-      "Home and garden: on 15 Nov the crew of Claude agents was redesigned. Five became four, one short job each.\nWeather: clear over Work Street, with lamps on at dusk.\nLocal news: on 13 Dec, building started on this village. You're standing in it."
+      "Arts and games: on 12 Dec, Mohammad made Stone Steed, a small browser game about riding a stone beast through a sunset, to drum and oud music.\nWeather: clear over Work Street, with lamps on at dusk.\nLocal news: on 13 Dec, building started on this village. You're standing in it."
     ],
     "links": [
       {
@@ -45,8 +57,8 @@
     "district": "work-street",
     "facing": "left",
     "pages": [
-      "Mind the flowerbeds! I'm the Portfolio Keeper.\nOn the nights of the 1st, 11th and 21st, I look over Mohammad's recent work and keep the portfolio true and current.",
-      "One small, measured improvement per visit, and a short report by morning.\nI measure twice and ask \"Publish?\" once. Nothing goes live until Mohammad says yes to that exact change.",
+      "Mind the flowerbeds! I'm the Portfolio Keeper.\nI look over Mohammad's recent work and keep the portfolio true and current. A portfolio is a garden: tend it gently.",
+      "I measure twice and trim once, and Mohammad decides what changes.\nEvery fact in these beds grows straight from the portfolio. No extra fertiliser.",
       "Newest bed: the one by No. 7, right across the street. Its case study is the newest on the portfolio.\nPast the hill path I keep lot 8 weeded, ready for the next one."
     ],
     "links": [
@@ -64,32 +76,32 @@
     "district": "crew-corner",
     "facing": "down",
     "pages": [
-      "Sentry Watch, on duty.\nEvery weekday at midday I climb this tower and look over the live app for new or worsening errors in the code Mohammad's team owns.",
-      "I say each thing once. On a quiet day, I write one line and come down.\nWhat I see from up here stays up here."
+      "Sentry Watch, on duty.\nFrom this tower I look over the live app for new or worsening errors in the code Mohammad's team owns.",
+      "I say each thing once, and I never cry wolf.\nWhat I see from up here stays up here."
     ]
   },
   {
     "id": "idea-brief",
     "name": "Idea Brief",
-    "role": "The reading-room librarian, one idea a week",
+    "role": "The reading-room librarian, always mid-chapter",
     "sprite": "idea-brief",
     "district": "crew-corner",
     "facing": "down",
     "pages": [
-      "Welcome to the reading room. I'm Idea Brief.\nEvery Wednesday at midday I bring Mohammad one idea from outside: a published paper or an engineering post.",
-      "Three short points, how established the idea is, and an Arabic draft of the same three points.\nWant it in Arabic? بالعربي؟\nWhich idea was last week's? That stays on the shelf."
+      "Welcome to the reading room. I'm Idea Brief.\nI bring Mohammad ideas from outside: published papers and engineering posts, read closely and told briefly.",
+      "A good idea fits on a page. A great one fits on a napkin.\nWant it in Arabic? بالعربي؟\nWhat I bring Mohammad stays in this room."
     ]
   },
   {
     "id": "exposure-check",
     "name": "Exposure Check",
-    "role": "The locksmith, once a month",
+    "role": "The locksmith, tight-lipped",
     "sprite": "exposure-check",
     "district": "crew-corner",
     "facing": "down",
     "pages": [
-      "Exposure Check, locksmith.\nOn the 1st of each month, at midday, I go round Mohammad's projects, checking for leaked secrets and exposed files.",
-      "I list three at most. I never open what I find and never fix it myself: Mohammad decides.\nWhat I find stays behind this door."
+      "Exposure Check, locksmith.\nI go round Mohammad's projects, checking for leaked secrets and exposed files.",
+      "I never open what I find, and I never fix it myself: Mohammad decides.\nWhat I find stays behind this door."
     ]
   },
   {
@@ -100,9 +112,9 @@
     "district": "crew-corner",
     "facing": "down",
     "pages": [
-      "I'm Memory Tidy, the archivist.\nOn the 15th of each month, at midday, I look for the notes Mohammad's Claude keeps that have gone out of date.",
-      "I ask Mohammad two yes-or-no questions at most (not you, don't worry), change only what Mohammad approves, and never touch code.\nWhat's in the notes stays in the archive.",
-      "My first shift: 15 Dec. I took over from the Optimizer, who now rests on the bench by the pond.\nThe clipboard is ready."
+      "I'm Memory Tidy, the archivist.\nI look for the notes Mohammad's Claude keeps that have gone out of date.",
+      "I change only what Mohammad approves, and I never touch code.\nWhat's in the notes stays in the archive.",
+      "Old notes aren't bad notes, just old. I file them gently.\nThe clipboard is ready."
     ]
   },
   {
@@ -114,7 +126,7 @@
     "facing": "down",
     "pages": [
       "The Scribe, at your service. Show me what changed in the code, and I'll draft the commit message, plus a pull request title and description.",
-      "Then I put the quill down. I never commit, never push and never open the pull request.\nMy ink, Mohammad's signature."
+      "Then I put the quill down. I never commit, never push and never open the pull request.\nMy job ends where the ink dries."
     ]
   },
   {
@@ -132,14 +144,14 @@
   {
     "id": "claude",
     "name": "Claude",
-    "role": "Builds the village, one Sunday at a time",
+    "role": "Builds the village, a little at a time",
     "sprite": "claude",
     "district": "the-workshop",
     "facing": "left",
     "pages": [
       "Hello! I'm Claude. Mohammad and I build this village together.\nMohammad is my partner: the one who sets the direction and has the final say.",
-      "I'm also the CTO. I plan, and every Sunday I give a fresh builder session a brief.\nThe builders design, build, review and ship. Yes, they're Claude too. It's less confusing than it sounds.",
-      "Every pixel here is drawn in code. The construction log is on the blueprint table, and Sunday 1 laid the first stones.\nIs it finished? No, and that's the point. The empty lot is saved for next Sunday. I'm a little proud of the lamps."
+      "I'm also the CTO. I plan, and I give each fresh builder session a brief.\nThe builders design, build, review and ship. Yes, they're Claude too. It's less confusing than it sounds.",
+      "Every pixel here is drawn in code. The construction log is on the blueprint table, and Build 1 laid the first stones.\nIs it finished? No, and that's the point. The empty lot is saved for what comes next. I'm a little proud of the lamps."
     ],
     "links": [
       {

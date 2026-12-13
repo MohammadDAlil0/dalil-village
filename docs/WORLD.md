@@ -2,9 +2,10 @@
 
 Dalil Village (قرية دليل) is a small pixel village in the browser and a living guide to Mohammad Saeed Dalil. "Dalil"
 (دليل) means guide. Every resident stands for a part of Mohammad: Saeed is the personality, Mike knows last month's
-news, the crew are Mohammad's scheduled Claude agents, and Claude builds the village. The seven buildings on Work
-Street are the case studies on [Mohammad's portfolio](https://mohammaddalil0.github.io/). The village grows a little
-every Sunday. This file says where everything is, who lives here, and how to add more without breaking the walk.
+news, the crew are Mohammad's Claude agents, Old Timer is a retired helper, and Claude builds the village. The seven
+buildings on Work Street are the case studies on [Mohammad's portfolio](https://mohammaddalil0.github.io/). The
+village keeps growing, a little at a time. This file says where everything is, who lives here, and how to add more
+without breaking the walk.
 
 All words and the map live in `src/content/` (see [ARCHITECTURE.md](ARCHITECTURE.md) for the code). Change what
 someone says there, never in game code, and run `npm run check` after every change.
@@ -19,7 +20,7 @@ second (`npm run check` prints the far end).
 | # | District (`id`) | What is there | From the Gate |
 | --- | --- | --- | --- |
 | 1 | The Gate (`the-gate`) | The village sign; a signpost to the portfolio for visitors in a hurry. | 0 s |
-| 2 | Memory Lane (`memory-lane`) | Signposts from university to now, the ICPC monument, a bridge, the retired crew's bench by the pond. | 1-6 s |
+| 2 | Memory Lane (`memory-lane`) | Signposts from university to now, the ICPC monument, a bridge, the Retired Bench by the pond, with Old Timer. | 1-6 s |
 | 3 | Town Square (`town-square`) | Saeed by the Mirror Pool, Mike on the bench, the noticeboard, Mohammad's house, the old well. | 9-12 s |
 | 4 | Work Street (`work-street`) | Seven case studies in portfolio order, the Portfolio Keeper, lot 8 for the next one. | 14-26 s |
 | 5 | Crew Corner (`crew-corner`) | Up the hill: the watchtower, the reading room, the locksmith, the archive, the quiet corner. | 25-32 s |
@@ -31,7 +32,7 @@ District ids are also the section anchors on the directory page, so they must ne
 ## The map
 
 `src/content/map.txt` is 56 columns x 40 rows (the limits are 40-60 x 30-45). One character per tile, no spaces.
-Rows and columns below count from 1, as `npm run check` does; they are as of Sunday 1, so find things by their
+Rows and columns below count from 1, as `npm run check` does; they are as of Build 2, so find things by their
 character in `map.txt` rather than trusting a number.
 
 ```
@@ -91,11 +92,11 @@ Work Street buildings are 5 x 4 with the door in the middle of the bottom row; t
 order. Signposts are 1 x 1.
 
 Residents (lowercase, one tile each): `s` Saeed, `m` Mike, `k` Portfolio Keeper, `w` Sentry Watch, `i` Idea Brief,
-`e` Exposure Check, `t` Memory Tidy, `q` Scribe (q for quill), `h` Courier (h for handoff), `c` Claude.
-`@` is the spawn.
+`e` Exposure Check, `t` Memory Tidy, `q` Scribe (q for quill), `h` Courier (h for handoff), `c` Claude, `r` Old Timer
+(r for retired). `@` is the spawn.
 
-Free for later Sundays: capitals `H` and `U` (avoid `O`, it reads as zero); digits `8` (the building on lot 8), `9`
-and `0`; lowercase `a b d f g j l n o p r u v x y z`; punctuation `/ | { } )`. Never use a space, `"`, `\`, `<`,
+Free for later builds: capitals `H` and `U` (avoid `O`, it reads as zero); digits `8` (the building on lot 8), `9`
+and `0`; lowercase `a b d f g j l n o p u v x y z`; punctuation `/ | { } )`. Never use a space, `"`, `\`, `<`,
 `>`, a backtick or any non-ASCII character in the map. When capitals run short, propose a contract change (for
 example signposts placed by coordinates) rather than a second character scheme.
 
@@ -121,17 +122,19 @@ example signposts placed by coordinates) rather than a second character scheme.
 | Resident (`id`) | Where | Stands for | Talks about | Link |
 | --- | --- | --- | --- | --- |
 | Saeed (`saeed`) | Town Square, by the Mirror Pool | Mohammad's personality (Saeed is the middle name, "happy") | three short points on how Mohammad works, then a fourth; a proverb | About Mohammad |
-| Mike (`mike`) | Town Square, beside the bench | what Mohammad did last month | The Monthly Dalil: work news, the crew, a little game, this village | the newest case study |
-| Portfolio Keeper (`portfolio-keeper`) | Work Street, south verge by No. 7 | the agent that keeps the portfolio true and current | night shifts, one measured improvement, "Publish?" asked once, lot 8 | all case studies |
-| Sentry Watch (`sentry-watch`) | Crew Corner, by the watchtower | the agent that watches the live app for errors | weekday rounds, saying each thing once | none |
-| Idea Brief (`idea-brief`) | Crew Corner, by the reading room | the agent that brings one outside idea a week | three points, how established, an Arabic draft | none |
-| Exposure Check (`exposure-check`) | Crew Corner, by the locksmith | the agent that checks for leaked secrets | monthly rounds, three at most, never opens or fixes | none |
-| Memory Tidy (`memory-tidy`) | Crew Corner, by the archive | the agent that tidies Claude's out-of-date notes | two yes-or-no questions, changes only what is approved | none |
+| Mike (`mike`) | Town Square, beside the bench | what Mohammad did last month | The Monthly Dalil: work news, a little game, this village | the newest case study |
+| Portfolio Keeper (`portfolio-keeper`) | Work Street, south verge by No. 7 | the agent that keeps the portfolio true and current | tending the portfolio gently, measuring twice, Mohammad decides, lot 8 | all case studies |
+| Sentry Watch (`sentry-watch`) | Crew Corner, by the watchtower | the agent that watches the live app for errors | saying each thing once, never crying wolf | none |
+| Idea Brief (`idea-brief`) | Crew Corner, by the reading room | the agent that brings ideas from outside | short summaries, Arabic on request | none |
+| Exposure Check (`exposure-check`) | Crew Corner, by the locksmith | the agent that checks for leaked secrets | never opens or fixes, Mohammad decides | none |
+| Memory Tidy (`memory-tidy`) | Crew Corner, by the archive | the agent that tidies Claude's out-of-date notes | changes only what is approved, files old notes gently | none |
 | Scribe (`scribe`) | The Workshop yard | the helper that drafts commit messages | drafts, never commits or pushes | none |
 | Courier (`courier`) | The Workshop yard | the helper that writes handoff notes | packing long talks into short notes, nothing sensitive | none |
-| Claude (`claude`) | The Workshop, at the blueprint table | the builder | Mohammad as partner, Claude as CTO, Sunday briefs, the lamps | GitHub |
+| Claude (`claude`) | The Workshop, at the blueprint table | the builder | Mohammad as partner, Claude as CTO, briefs for builder sessions, the lamps | GitHub |
+| Old Timer (`old-timer`) | Memory Lane, beside the Retired Bench | a retired helper | who he is, that he is retired, his tawla board | none |
 
-The crew speak about their job and schedule only. The schedules say "midday" or "at night", never a time zone.
+The crew introduce themselves: who they are and what kind of helper each one is, in their own manner, with their
+privacy lines and "Mohammad decides" (see Content rules). Old Timer just introduces himself; he/him is fine for him.
 
 ## Places
 
@@ -139,17 +142,17 @@ The crew speak about their job and schedule only. The schedules say "midday" or 
   **signpost to the portfolio** beside it is the fast exit.
 - **Memory Lane**, walked from the Gate: university (B.S. Informatics Engineering, Aleppo University), the **ICPC
   Monument** (worded exactly as the portfolio states it, linking the ICPC profile), the freelance years, a bridge
-  ("things change on the other side"), October 2025, the **Retired Bench** (the five agents retired on 15 Nov 2026,
-  one line each, and who took over), and **Now**, which links the portfolio timeline.
+  ("things change on the other side"), October 2025, the **Retired Bench** (a short line from its brass plate, with
+  Old Timer and his tawla board beside it), and **Now**, which links the portfolio timeline.
 - **Town Square**: the **Mirror Pool** (everyone here reflects a part of Mohammad), **Mohammad's House** (nobody
-  home, a note pointing to Mike and Work Street, a link to get in touch), the **Noticeboard** (village map, the
-  crew's opening hours, a lost-and-found joke).
+  home, a note pointing to Mike and Work Street, a link to get in touch), the **Noticeboard** (village map, a
+  found-and-wanted notice).
 - **Work Street**: the **Work Street sign**, the seven case-study buildings, and **Lot 8**.
 - **Crew Corner**: the **Crew Corner sign** at the foot of the hill, the **Reading Room**, the **Locksmith**, the
   **Archive** (one page each), the **Watchtower** (scenery: no pages, so no prompt) and the hidden **Quiet Corner**
   in the north-east glade, which links Mohammad's GitHub.
 - **The Workshop**: the **Workshop** door, the **Blueprint Table** (the construction log, kept in step with
-  `log.json`) and **The Empty Lot**, reserved for next Sunday.
+  `log.json`) and **The Empty Lot**, reserved for what comes next.
 
 ## How dialog and links work
 
@@ -192,15 +195,15 @@ Street sign, the Keeper's last page and the next edition of Mike's paper. For ca
 south from Work Street's east end through the hedge, along a second row in the meadow east of the pond (buildings
 on its north side), and hedge that meadow off from Memory Lane first so it never becomes a shortcut from the Gate.
 
-**A Sunday's build.** Add an entry to `log.json` (next `sunday`, the date, a title, what was built) and the same
-news to the Blueprint Table's pages.
+**A new build.** Add an entry to `log.json` (the next `build` number, the date, a title, and what was built, said in
+kind) and the same news to the Blueprint Table's pages.
 
 ## Things that go stale
 
 - Mike's three pages: a new issue of The Monthly Dalil every month (the month just gone; dates without a time zone).
-- The Blueprint Table: mirrors the newest `log.json` entry.
+- The Blueprint Table: mirrors `log.json`; at three pages, the oldest build drops off.
 - The Portfolio Keeper's last page and the Work Street sign: the newest case study, lot 8.
-- Memory Tidy's first shift (15 Dec), the Retired Bench and the Noticeboard's opening hours: when the crew changes.
+- The crew's lines, Old Timer and the Retired Bench: when the crew changes. They stay introductions.
 - The Empty Lot's sign: once something is built there, give the next lot the sign.
 
 ## Room to grow
@@ -217,8 +220,9 @@ news to the Blueprint Table's pages.
 - Work facts only as the portfolio already states them, never stronger; prefer a link to the case study.
 - Dialog never names the employer, internal systems, projects or repositories, vendors the portfolio does not name,
   internal numbers, incidents or colleagues, and never links to company repositories.
-- No photos, phone, address, e-mail or time zones. Schedules say "at midday" or "at night".
-- Mohammad's agents are described by their job and schedule, never by what they found.
-- Refer to Mohammad by name; if a pronoun is unavoidable, use they/them.
+- No photos, phone, address, e-mail or time zones.
+- Mohammad's agents only introduce themselves: what kind of helper each one is, in their own manner. Never their
+  schedules, output or limits, the crew's history, or what they found.
+- Refer to Mohammad by name, never by a pronoun.
 - All art and sound are made in code; nothing is downloaded or loaded from other sites.
 - When in doubt, leave it out.

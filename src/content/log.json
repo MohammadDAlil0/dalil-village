@@ -1,16 +1,26 @@
 [
   {
-    "sunday": 1,
+    "build": 1,
     "date": "2026-12-13",
     "title": "The first stones",
     "built": [
       "The Gate, with the village sign and a signpost to the portfolio.",
-      "Memory Lane: four signposts from university to now, the ICPC monument, a little bridge, and the retired crew's bench by the pond.",
+      "Memory Lane: four signposts from university to now, the ICPC monument, a little bridge, and a bench by the pond.",
       "Town Square: the Mirror Pool, Saeed, Mike on the bench with The Monthly Dalil, the noticeboard and Mohammad's house.",
       "Work Street: seven buildings, one per case study, each with a status light; the Portfolio Keeper's flowerbeds; and lot 8, kept free for the next case study.",
       "Crew Corner: the watchtower, the reading room, the locksmith and the archive, with their residents.",
-      "The Workshop: Claude at the blueprint table, the Scribe, the Courier, and an empty lot for next Sunday.",
+      "The Workshop: Claude at the blueprint table, the Scribe, the Courier, and an empty lot for what comes next.",
       "Teal lamps along every road, warm lanterns by the residents, and a plain directory page for anyone who'd rather read."
+    ]
+  },
+  {
+    "build": 2,
+    "date": "2026-12-13",
+    "title": "A new neighbour, new lines",
+    "built": [
+      "The crew now simply introduce themselves, each in their own manner.",
+      "Old Timer, a retired helper, moved in by the pond, with a tawla board.",
+      "Mike's paper gained an arts and games page."
     ]
   }
 ]

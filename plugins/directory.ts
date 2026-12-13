@@ -101,7 +101,7 @@ ${[...ps, ...rs].join('\n')}
   const toc = c.districts.map((d) => `<li><a href="#${esc(d.id)}">${esc(d.name)}</a></li>`).join('');
   const log = c.log
     .map(
-      (e) => `<li><strong>Sunday ${e.sunday}</strong> (${esc(e.date)}): ${esc(e.title)}
+      (e) => `<li><strong>Build ${e.build}</strong> (${esc(e.date)}): ${esc(e.title)}
 <ul>${e.built.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></li>`,
     )
     .join('\n');

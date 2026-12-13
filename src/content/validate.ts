@@ -175,11 +175,11 @@ export function validateContent(c: Content, characterKeys: readonly string[]): s
   });
   if (workSlugs.size !== (c.work ?? []).length) err('work.json: duplicate slugs');
 
-  let lastSunday = 0;
+  let lastBuild = 0;
   (c.log ?? []).forEach((e, i) => {
     const w = `log[${i}]`;
-    if (!Number.isInteger(e.sunday) || e.sunday <= lastSunday) err(`${w}.sunday: whole numbers, in order`);
-    lastSunday = e.sunday;
+    if (!Number.isInteger(e.build) || e.build <= lastBuild) err(`${w}.build: whole numbers, in order`);
+    lastBuild = e.build;
     if (!isStr(e.date) || !DATE.test(e.date)) err(`${w}.date: use YYYY-MM-DD`);
     text(`${w}.title`, e.title, 80);
     if (!Array.isArray(e.built) || e.built.length === 0) err(`${w}.built: list what was built`);

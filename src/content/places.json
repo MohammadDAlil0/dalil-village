@@ -75,9 +75,7 @@
     "style": "retired-bench",
     "district": "memory-lane",
     "pages": [
-      "A brass plate: \"For the crew retired on 15 Nov 2026. Thank you for the reports.\"\nThe Researcher: on Mondays, looked over Mohammad's recent work. \"Already the recommended way\", or \"here's a better one\".",
-      "The Adviser: on Wednesdays, one new thing from the world of search, read in depth. Now Idea Brief.\nSecurity: on Tuesdays, looked for leaked secrets. Now Exposure Check, monthly.\nThe Optimizer: on Fridays, kept the Claude setup lean. Now Memory Tidy.",
-      "The old Sentry: every weekday morning, watched for errors, and said the same line one morning too many. Now Sentry Watch says things once.\nFive retired, four took over. The pond view is lovely."
+      "A bench by the pond, with a brass plate: \"Rest here. You've earned it.\"\nThe tawla board is always set up. The pond view is lovely."
     ]
   },
   {
@@ -128,8 +126,7 @@
     "district": "town-square",
     "pages": [
       "VILLAGE MAP. You are on the square.\nEast, along Memory Lane: the Gate.\nUp the river path: Work Street, seven case studies.\nPast it, up the hill: Crew Corner.\nAt the far end: the Workshop, where the village is built.",
-      "OPENING HOURS.\nSentry Watch: weekdays, midday.\nIdea Brief: Wednesdays, midday.\nExposure Check: the 1st, midday.\nMemory Tidy: the 15th, midday.\nPortfolio Keeper: nights of the 1st, 11th and 21st.\nBuilders: Sundays.",
-      "LOST: one line, said far too often. If found, please don't bring it back."
+      "FOUND by the pond: one tawla die, showing a six. Probably Old Timer's.\nWANTED: visitors. No experience needed. You're hired."
     ]
   },
   {
@@ -220,7 +217,7 @@
     "style": "reading-room",
     "district": "crew-corner",
     "pages": [
-      "The Reading Room. One idea a week, three points each.\nQuiet, please."
+      "The Reading Room. Big ideas, short summaries.\nQuiet, please."
     ]
   },
   {
@@ -238,7 +235,7 @@
     "style": "archive",
     "district": "crew-corner",
     "pages": [
-      "The Archive. Out-of-date notes go in, tidy ones come out.\nOpening hours: the 15th."
+      "The Archive. Out-of-date notes go in, tidy ones come out.\nThe archivist is just outside, clipboard in hand."
     ]
   },
   {
@@ -262,7 +259,7 @@
     "style": "workshop",
     "district": "the-workshop",
     "pages": [
-      "The Workshop. Open on Sundays. Mind the sawdust.\nPinned up inside: the plan for this village, a lot of crossed-out ideas, and one marked \"next\"."
+      "The Workshop. Mind the sawdust.\nPinned up inside: the plan for this village, a lot of crossed-out ideas, and one marked \"next\"."
     ]
   },
   {
@@ -271,8 +268,9 @@
     "style": "blueprint-table",
     "district": "the-workshop",
     "pages": [
-      "CONSTRUCTION LOG.\nSunday 1, 13 Dec 2026: the first stones.",
-      "Built: the Gate and Memory Lane, Town Square, Work Street with all seven buildings, Crew Corner and this Workshop. The first residents moved in, and a plain directory page lists everyone."
+      "CONSTRUCTION LOG.\nBuild 1, 13 Dec 2026: the first stones.\nBuild 2, 13 Dec 2026: a new neighbour, new lines.",
+      "Build 1: the Gate and Memory Lane, Town Square, Work Street with all seven buildings, Crew Corner and this Workshop. The first residents moved in, and a plain directory page lists everyone.",
+      "Build 2: the crew now simply introduce themselves, Old Timer plays tawla by the pond, and Mike's paper has an arts and games page."
     ]
   },
   {
@@ -281,7 +279,7 @@
     "style": "signpost",
     "district": "the-workshop",
     "pages": [
-      "Reserved for next Sunday.\nWhat goes here? Even Claude doesn't know yet. That's half the fun."
+      "Reserved for what comes next.\nWhat goes here? Even Claude doesn't know yet. That's half the fun."
     ]
   }
 ]

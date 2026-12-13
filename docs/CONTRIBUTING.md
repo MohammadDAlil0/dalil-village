@@ -28,8 +28,9 @@ code).
   Prefer linking to the case study over restating it. Dialog never names the employer.
 - Never: internal system, project or repository names; vendors the portfolio does not name; internal numbers or
   metrics; incidents; colleagues; links to company repositories; e-mail, phone, address, photos, time zones.
-- Mohammad's helper agents are described by their job, never by what they found.
-- Refer to Mohammad by name; if a pronoun is unavoidable, use they/them.
+- Mohammad's agents only introduce themselves: what kind of helper each one is, in their own manner. Never their
+  schedules, output or limits, the crew's history, or what they found.
+- Refer to Mohammad by name, never by a pronoun.
 - Links may go only to the portfolio (and its case-study pages and anchors), the GitHub profile
   https://github.com/MohammadDAlil0, or the ICPC profile. `npm run check` fails on anything else.
 - When in doubt, leave it out.
@@ -47,4 +48,5 @@ code).
 - Commit with this repository's own local git identity (personal), never a global or work identity, and push to
   `main`. No force-pushes. Pull requests are not used here.
 - After a push, the Actions run publishes to https://mohammaddalil0.github.io/dalil-village/ in about a minute.
-- Add an entry to `src/content/log.json` for each Sunday's build, so Claude's construction log stays current.
+- Add an entry to `src/content/log.json` for each build, so Claude's construction log stays current. Say what was
+  built in kind; never list what was removed.

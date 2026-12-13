@@ -68,7 +68,8 @@ export interface Work {
 }
 
 export interface LogEntry {
-  sunday: number;
+  /** The build's number: 1, 2, 3 and so on. */
+  build: number;
   /** ISO date, e.g. 2026-12-13. */
   date: string;
   title: string;

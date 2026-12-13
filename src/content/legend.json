@@ -269,6 +269,12 @@
     "on": "sand",
     "note": "the far end of the village"
   },
+  "r": {
+    "type": "resident",
+    "id": "old-timer",
+    "on": "sand",
+    "note": "r for retired: Old Timer, beside the Retired Bench"
+  },
   "s": {
     "type": "resident",
     "id": "saeed",

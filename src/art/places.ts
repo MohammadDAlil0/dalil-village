@@ -661,32 +661,6 @@ const HANDBAG: PixelSprite = {
   },
 };
 
-/** A sleepy retired helper in a nightcap, sitting. Recoloured per helper. */
-function helperSprite(body: string, shade: string, cap: string, capShade: string): PixelSprite {
-  return {
-    w: 10,
-    h: 13,
-    palette: { o: '#1a1b20', B: body, b: shade, c: cap, C: capShade, p: P.white, e: '#2a2b31', k: '#c98a8a' },
-    frames: {
-      a: [
-        '.....ooo..',
-        '....occco.',
-        '...occCcpp',
-        '..occccopp',
-        '.occcccCo.',
-        '.oCCCCCCo.',
-        'oBBBBBBBBo',
-        'oBBBBBBBBo',
-        'oBeeBBeeBo',
-        'oBkBBBBkBo',
-        'oBBBBBBBBo',
-        'obbbbbbbbo',
-        '.oooooooo.',
-      ],
-    },
-  };
-}
-
 // ------------------------------------------------------------------ Work Street
 
 /** One shelf of books standing on a board at row `board`. */
@@ -1308,7 +1282,7 @@ function workshop(ctx: Ctx): void {
   dormer(ctx, 66, 8, 14, SHINGLE, PLASTER, false);
   eave(ctx, 5, 41, 86);
   sideShadow(ctx, 92, 43, 37);
-  // big doors flung open on a warm interior
+  // big doors flung wide, showing a warm interior
   box(ctx, 31, 51, 18, 29, P.window, '#1a120c');
   rect(ctx, 32, 52, 16, 3, P.windowHot);
   rect(ctx, 32, 69, 16, 2, P.wood1);
@@ -1735,31 +1709,47 @@ function retiredBench(ctx: Ctx): void {
     hl(ctx, 2, y + 1, 60, P.wood4);
   }
   for (const x of [3, 21, 42, 59]) rect(ctx, x, 11, 2, 19, P.wood1);
-  // five retired helpers, dozing
-  const colours = [
-    ['#7d8a8f', '#5f6b70', '#4a5f8a', '#38496b'],
-    ['#9a8fa8', '#7a6f88', '#7a4a5a', '#5a3442'],
-    ['#8f9a86', '#6f7a68', '#4a6a5a', '#344c40'],
-    ['#a89a86', '#887a68', '#5a5a7a', '#40405a'],
-    ['#869aa0', '#667a80', '#7a6a4a', '#5a4c34'],
-  ] as const;
-  for (let i = 0; i < 5; i++) {
-    const [b, s, c, cs] = colours[i]!;
-    stamp(ctx, helperSprite(b, s, c, cs), 'a', 2 + i * 12, 9 + (i % 2), i % 2 === 1);
+  // a glass of tea on its saucer at the far end, still steaming a little
+  hl(ctx, 6, 15, 7, '#d8d2c4');
+  hl(ctx, 7, 16, 5, '#a9a296');
+  hl(ctx, 8, 8, 3, '#cfe9f5');
+  rect(ctx, 8, 9, 3, 2, '#c0702a');
+  px(ctx, 9, 11, '#a8561e');
+  rect(ctx, 8, 12, 3, 3, '#c0702a');
+  px(ctx, 8, 12, '#e8a050');
+  px(ctx, 9, 5, P.muted);
+  px(ctx, 10, 4, P.muted);
+  px(ctx, 9, 3, P.muted);
+  // the open tawla board: the lid leans on the backrest, the checkers wait on the seat
+  box(ctx, 39, 2, 24, 13, '#6b3f22', WOOD.o);
+  rect(ctx, 40, 3, 22, 11, '#e6d3a8');
+  rect(ctx, 50, 3, 2, 11, '#6b3f22');
+  const POINTS = ['#a83a32', '#2f4a3a'];
+  for (let i = 0; i < 6; i++) {
+    const x = (i < 3 ? 41 : 52) + (i % 3) * 3;
+    const top = POINTS[i % 2]!;
+    const bottom = POINTS[(i + 1) % 2]!;
+    hl(ctx, x, 3, 3, top);
+    px(ctx, x + 1, 4, top);
+    px(ctx, x + 1, 5, top);
+    hl(ctx, x, 13, 3, bottom);
+    px(ctx, x + 1, 12, bottom);
+    px(ctx, x + 1, 11, bottom);
+  }
+  box(ctx, 39, 14, 24, 3, '#7a4a2a', WOOD.o);
+  hl(ctx, 40, 15, 22, '#9a6236');
+  // checkers in little stacks, and the two dice
+  for (const [x, c] of [[41, '#f4f1ea'], [44, '#f4f1ea'], [53, '#2a2224'], [56, '#2a2224'], [47, '#2a2224']] as const) {
+    hl(ctx, x, 13, 2, c);
+    hl(ctx, x, 14, 2, c);
+  }
+  for (const x of [33, 36]) {
+    rect(ctx, x, 13, 2, 2, '#f4f1ea');
+    px(ctx, x + (x === 33 ? 0 : 1), 13, '#2a2224');
   }
   box(ctx, 0, 21, 64, 4, P.wood4, WOOD.o);
   hl(ctx, 1, 22, 62, '#a58468');
   for (const x of [2, 20, 43, 60]) rect(ctx, x, 25, 2, 5, P.wood1);
-  // little z's
-  const z = (x: number, y: number, c: string): void => {
-    hl(ctx, x, y, 3, c);
-    px(ctx, x + 1, y + 1, c);
-    hl(ctx, x, y + 2, 3, c);
-  };
-  z(10, 3, P.muted);
-  z(13, 0, P.white);
-  z(35, 2, P.muted);
-  z(57, 4, P.muted);
 }
 
 function blueprintTable(ctx: Ctx): void {

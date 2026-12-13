@@ -117,6 +117,7 @@ export class VillageScene extends Phaser.Scene {
       const y = (r.y + 1) * TILE;
       const s = this.add.sprite(x, y, key, art.idle.frames[0]).setOrigin(0.5, 1).setDepth(y);
       if (r.resident.facing === 'left') s.setFlipX(true);
+      s.setData('idleFlip', s.flipX);
       const anim = `idle:${r.resident.sprite}`;
       if (!this.anims.exists(anim)) {
         this.anims.create({
@@ -266,12 +267,12 @@ export class VillageScene extends Phaser.Scene {
     this.player.setFrame(`${this.facing}0`);
     this.ui.prompt.hide();
     const sprite = t.kind === 'resident' ? this.residentSprites.get(t.id) : undefined;
-    // Residents turn toward the visitor.
+    // Residents turn toward the visitor, and back to their usual way when the talk ends.
     if (sprite) sprite.setFlipX(this.player.x < sprite.x - 2);
     this.sound2.blip();
     this.ui.dialog.open(
       script,
-      () => {},
+      () => sprite?.setFlipX(sprite.getData('idleFlip') === true),
       () => this.sound2.blip(true),
     );
     return true;

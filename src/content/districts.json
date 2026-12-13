@@ -7,7 +7,7 @@
   {
     "id": "memory-lane",
     "name": "Memory Lane",
-    "blurb": "The lane from the Gate to the square runs through the years: university, the ICPC monument, a little bridge, and a bench by the pond for the retired crew."
+    "blurb": "The lane from the Gate to the square runs through the years: university, the ICPC monument, a little bridge, and a bench by the pond where Old Timer plays tawla."
   },
   {
     "id": "town-square",
@@ -22,11 +22,11 @@
   {
     "id": "crew-corner",
     "name": "Crew Corner",
-    "blurb": "Up the hill, Mohammad's scheduled Claude agents keep their posts: the lookout, the librarian, the locksmith and the archivist."
+    "blurb": "Up the hill, Mohammad's crew of Claude agents keep their posts: the lookout, the librarian, the locksmith and the archivist."
   },
   {
     "id": "the-workshop",
     "name": "The Workshop",
-    "blurb": "Where the village is still being built: Claude at the blueprint table, the Scribe and the Courier, and an empty lot for next Sunday."
+    "blurb": "Where the village is still being built: Claude at the blueprint table, the Scribe and the Courier, and an empty lot for what comes next."
   }
 ]
