@@ -1,0 +1,32 @@
+[
+  {
+    "id": "the-gate",
+    "name": "The Gate",
+    "blurb": "Where every visit starts: the village sign, and a signpost to the portfolio for anyone in a hurry."
+  },
+  {
+    "id": "memory-lane",
+    "name": "Memory Lane",
+    "blurb": "The lane from the Gate to the square runs through the years: university, the ICPC monument, a little bridge, and a bench by the pond for the retired crew."
+  },
+  {
+    "id": "town-square",
+    "name": "Town Square",
+    "blurb": "The heart of the village: Saeed by the Mirror Pool, Mike on the bench with The Monthly Dalil, the noticeboard and Mohammad's house."
+  },
+  {
+    "id": "work-street",
+    "name": "Work Street",
+    "blurb": "Seven buildings, one per case study, in the portfolio's order, and a lot kept free for the next. The light on each sign tells you where the work stands."
+  },
+  {
+    "id": "crew-corner",
+    "name": "Crew Corner",
+    "blurb": "Up the hill, Mohammad's scheduled Claude agents keep their posts: the lookout, the librarian, the locksmith and the archivist."
+  },
+  {
+    "id": "the-workshop",
+    "name": "The Workshop",
+    "blurb": "Where the village is still being built: Claude at the blueprint table, the Scribe and the Courier, and an empty lot for next Sunday."
+  }
+]

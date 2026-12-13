@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "solr-to-elasticsearch",
+    "order": 1,
+    "title": "Moving listing pages from Solr to Elasticsearch",
+    "status": "shipped",
+    "period": "May 2026 – Aug 2026",
+    "summary": "Mohammad moved the category, brand and campaign listing pages from Solr to Elasticsearch without changing the API's response format, designing the product index, writing the Elasticsearch query engine for those pages, and rolling it out in stages behind an A/B experiment and a kill switch.",
+    "flavor": "The library moved every book to new shelves without closing for a day. Readers asked for the same books and got them, same as ever."
+  },
+  {
+    "slug": "multimodal-embeddings",
+    "order": 2,
+    "title": "Multimodal product embeddings, from prototype to GPU pipeline",
+    "status": "shipped",
+    "period": "Feb 2026 – Oct 2026",
+    "summary": "Each product gets one vector (an embedding) computed from its text and images by an open vision-language model, used for similar-product recommendations and vector search. Mohammad prototyped the approach, started the service that produces the vectors, and co-built the production GPU pipeline.",
+    "flavor": "Every product sits here for one portrait: its words and its pictures, painted as a single vector. The graduation project back on Memory Lane would be proud."
+  },
+  {
+    "slug": "python-to-go",
+    "order": 3,
+    "title": "Porting the catalog API from Python to Go",
+    "status": "shipped",
+    "period": "Sep 2026 – present",
+    "summary": "One of several engineers moving the catalog API from a Python monolith to a new Go service. Mohammad ported text search, carousels, filter panels and the model inputs for personalised re-ranking, added a shared facets cache, and triaged response differences on those endpoints until each was fixed or explained.",
+    "flavor": "A bridge from the snake garden to the gopher burrow. Everything that crosses is checked against how it looked on the other side."
+  },
+  {
+    "slug": "vertex-ai-pipelines",
+    "order": 4,
+    "title": "Embedding pipelines on Vertex AI",
+    "status": "scheduled",
+    "period": "Jul 2026 – Nov 2026",
+    "summary": "Mohammad rebuilt the two GPU jobs that turn products and search queries into vectors as Vertex AI pipelines that request a GPU only when there is work, with memory profiles per GPU type, record-for-record tests against the old job, and a health dashboard for both.",
+    "flavor": "The lights in this power plant come on only when there's work to do. The rest of the time, it rests."
+  },
+  {
+    "slug": "search-index-freshness",
+    "order": 5,
+    "title": "Keeping the search index fresh under load",
+    "status": "shipped",
+    "period": "Sep 2026 – Oct 2026",
+    "summary": "Ranking scores change in bursts several times a day, and every change used to rebuild a whole search document. Mohammad built a paced, score-only update path for them, plus two indexing fixes, bounding reads to stop batch redelivery and tagging markets only where a product can be sold.",
+    "flavor": "When the scores pour in all at once, the valve lets them out at a steady pace, so the taps in town never sputter."
+  },
+  {
+    "slug": "similar-products",
+    "order": 6,
+    "title": "Similar-products recommendations on multimodal vectors",
+    "status": "shipped",
+    "period": "Nov 2025 – Sep 2026",
+    "summary": "The \"similar items\" carousels on product pages moved from a hybrid keyword-and-vector service to search on one multimodal embedding, then from Python to Go. Mohammad was the main developer of the vector serving path and wrote the Go port.",
+    "flavor": "Hold up anything you like, and the mirrors show you its closest look-alikes, nearest first."
+  },
+  {
+    "slug": "frequently-bought-together",
+    "order": 7,
+    "title": "Frequently-bought-together lists with an LLM judge",
+    "status": "ab-test",
+    "period": "Nov 2026 – present",
+    "summary": "Mohammad built new \"frequently bought together\" lists for the popup shoppers see after adding to bag, from a map of which product types go together, style-matched candidates and an LLM judge that checks each pair, and served them as a test variant in the Go catalog API.",
+    "flavor": "The stallholder pairs things that go together: shoes with the dress, not a second dress. A judge checks every pair before it reaches the table."
+  }
+]

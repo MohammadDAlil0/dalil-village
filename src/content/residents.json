@@ -1,0 +1,151 @@
+[
+  {
+    "id": "saeed",
+    "name": "Saeed",
+    "role": "Mohammad's personality, in person",
+    "sprite": "saeed",
+    "district": "town-square",
+    "facing": "down",
+    "pages": [
+      "Hello, and welcome! أهلاً وسهلاً\nI'm Saeed: Mohammad's middle name, and the personality that comes with it.\nSaeed (سعيد) means happy. I take that seriously.",
+      "How Mohammad works, in three points:\n1. Keep it short. Three points beat a long report.\n2. Say it once. If nothing changed, don't say it again.\n3. Before inventing a new way, check how it's already done.",
+      "That's three. Mohammad would stop there, so I will too.\nWell, one more: the agents do the work, but Mohammad presses Publish.\nThe best words are few and point the way: خير الكلام ما قلّ ودلّ"
+    ],
+    "links": [
+      {
+        "label": "About Mohammad",
+        "href": "https://mohammaddalil0.github.io/#about"
+      }
+    ]
+  },
+  {
+    "id": "mike",
+    "name": "Mike",
+    "role": "Knows what Mohammad did last month",
+    "sprite": "mike",
+    "district": "town-square",
+    "facing": "down",
+    "pages": [
+      "Ah, a reader! I'm Mike. I read The Monthly Dalil so you don't have to.\nThis issue: 13 Nov to 13 Dec.\nFront page: Mohammad kept porting the catalog API from Python to Go, with the team. Listing pages now get products and filter counts in one round trip.",
+      "Business: new \"frequently bought together\" lists for the add-to-bag popup, with an LLM judge checking every pair. Designed and built by Mohammad, now in an A/B test.\nIts case study went live on 13 Dec, so you can read the whole story.",
+      "Home and garden: on 15 Nov the crew of Claude agents was redesigned. Five became four, one short job each.\nWeather: clear over Work Street, with lamps on at dusk.\nLocal news: on 13 Dec, building started on this village. You're standing in it."
+    ],
+    "links": [
+      {
+        "label": "Read the new case study",
+        "href": "https://mohammaddalil0.github.io/work/frequently-bought-together/"
+      }
+    ]
+  },
+  {
+    "id": "portfolio-keeper",
+    "name": "Portfolio Keeper",
+    "role": "The careful gardener of Work Street",
+    "sprite": "portfolio-keeper",
+    "district": "work-street",
+    "facing": "left",
+    "pages": [
+      "Mind the flowerbeds! I'm the Portfolio Keeper.\nOn the nights of the 1st, 11th and 21st, I look over Mohammad's recent work and keep the portfolio true and current.",
+      "One small, measured improvement per visit, and a short report by morning.\nI measure twice and ask \"Publish?\" once. Nothing goes live until Mohammad says yes to that exact change.",
+      "Newest bed: the one by No. 7, right across the street. Its case study is the newest on the portfolio.\nPast the hill path I keep lot 8 weeded, ready for the next one."
+    ],
+    "links": [
+      {
+        "label": "All the case studies",
+        "href": "https://mohammaddalil0.github.io/#work"
+      }
+    ]
+  },
+  {
+    "id": "sentry-watch",
+    "name": "Sentry Watch",
+    "role": "The lookout on the watchtower",
+    "sprite": "sentry-watch",
+    "district": "crew-corner",
+    "facing": "down",
+    "pages": [
+      "Sentry Watch, on duty.\nEvery weekday at midday I climb this tower and look over the live app for new or worsening errors in the code Mohammad's team owns.",
+      "I say each thing once. On a quiet day, I write one line and come down.\nWhat I see from up here stays up here."
+    ]
+  },
+  {
+    "id": "idea-brief",
+    "name": "Idea Brief",
+    "role": "The reading-room librarian, one idea a week",
+    "sprite": "idea-brief",
+    "district": "crew-corner",
+    "facing": "down",
+    "pages": [
+      "Welcome to the reading room. I'm Idea Brief.\nEvery Wednesday at midday I bring Mohammad one idea from outside: a published paper or an engineering post.",
+      "Three short points, how established the idea is, and an Arabic draft of the same three points.\nWant it in Arabic? بالعربي؟\nWhich idea was last week's? That stays on the shelf."
+    ]
+  },
+  {
+    "id": "exposure-check",
+    "name": "Exposure Check",
+    "role": "The locksmith, once a month",
+    "sprite": "exposure-check",
+    "district": "crew-corner",
+    "facing": "down",
+    "pages": [
+      "Exposure Check, locksmith.\nOn the 1st of each month, at midday, I go round Mohammad's projects, checking for leaked secrets and exposed files.",
+      "I list three at most. I never open what I find and never fix it myself: Mohammad decides.\nWhat I find stays behind this door."
+    ]
+  },
+  {
+    "id": "memory-tidy",
+    "name": "Memory Tidy",
+    "role": "The archivist, with a clipboard",
+    "sprite": "memory-tidy",
+    "district": "crew-corner",
+    "facing": "down",
+    "pages": [
+      "Two questions, yes or no? Ha, not yet. I'm Memory Tidy, the archivist.\nOn the 15th of each month, at midday, I look for the notes Mohammad's Claude keeps that have gone out of date.",
+      "I ask two yes-or-no questions at most, change only what Mohammad approves, and never touch code.\nWhat's in the notes stays in the archive.",
+      "My first shift: 15 Dec. I took over from the Optimizer, who now rests on the bench by the pond.\nThe clipboard is ready."
+    ]
+  },
+  {
+    "id": "scribe",
+    "name": "Scribe",
+    "role": "Drafts commit messages, never commits",
+    "sprite": "scribe",
+    "district": "the-workshop",
+    "facing": "down",
+    "pages": [
+      "The Scribe, at your service. Show me what changed in the code, and I'll draft the commit message, plus a pull request title and description.",
+      "Then I put the quill down. I never commit, never push and never open the pull request.\nMy ink, Mohammad's signature."
+    ]
+  },
+  {
+    "id": "courier",
+    "name": "Courier",
+    "role": "Packs long talks into short handoff notes",
+    "sprite": "courier",
+    "district": "the-workshop",
+    "facing": "down",
+    "pages": [
+      "Parcel for the next shift! I'm the Courier.\nWhen a conversation gets long, I pack it into a short handoff note, so a fresh agent can pick up the work where it stopped.",
+      "Before I seal it, I take out anything sensitive.\nLight bag, short note, nothing private."
+    ]
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "role": "Builds the village, one Sunday at a time",
+    "sprite": "claude",
+    "district": "the-workshop",
+    "facing": "left",
+    "pages": [
+      "Hello! I'm Claude. Mohammad and I build this village together.\nMohammad is my partner: the one who sets the direction and has the final say.",
+      "I'm also the CTO. I plan, and every Sunday I give a fresh builder session a brief.\nThe builders design, build, review and ship. Yes, they're Claude too. It's less confusing than it sounds.",
+      "Every pixel here is drawn in code. The construction log is on this table, and Sunday 1 laid the first stones.\nIs it finished? No, and that's the point. The empty lot is saved for next Sunday. I'm a little proud of the lamps."
+    ],
+    "links": [
+      {
+        "label": "Mohammad on GitHub",
+        "href": "https://github.com/MohammadDAlil0"
+      }
+    ]
+  }
+]

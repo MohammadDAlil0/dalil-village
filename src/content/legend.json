@@ -1,0 +1,324 @@
+{
+  ".": {
+    "type": "terrain",
+    "terrain": "grass"
+  },
+  ",": {
+    "type": "terrain",
+    "terrain": "flowers",
+    "note": "wild flowers, walkable"
+  },
+  "=": {
+    "type": "terrain",
+    "terrain": "road",
+    "note": "cobbled roads, two or three tiles wide"
+  },
+  ":": {
+    "type": "terrain",
+    "terrain": "plaza",
+    "note": "Town Square paving"
+  },
+  "~": {
+    "type": "terrain",
+    "terrain": "water",
+    "note": "the river, the pond and its brook"
+  },
+  "+": {
+    "type": "terrain",
+    "terrain": "bridge",
+    "note": "the Memory Lane bridge and the pier"
+  },
+  "#": {
+    "type": "terrain",
+    "terrain": "hedge",
+    "note": "border hedges and the hedges between districts"
+  },
+  "-": {
+    "type": "terrain",
+    "terrain": "fence",
+    "note": "the fence round the empty lot"
+  },
+  "_": {
+    "type": "terrain",
+    "terrain": "sand",
+    "note": "the empty lot and the pond beach"
+  },
+  "T": {
+    "type": "prop",
+    "prop": "tree",
+    "note": "the one capital letter that is not a place"
+  },
+  "^": {
+    "type": "prop",
+    "prop": "pine"
+  },
+  "!": {
+    "type": "prop",
+    "prop": "lamp",
+    "note": "teal street lamp: lamps follow the roads"
+  },
+  "$": {
+    "type": "prop",
+    "prop": "lantern",
+    "note": "warm lantern: someone to talk to is close by"
+  },
+  "*": {
+    "type": "prop",
+    "prop": "flowerbed",
+    "on": "grass",
+    "note": "the Portfolio Keeper's flowerbeds"
+  },
+  "&": {
+    "type": "prop",
+    "prop": "bush"
+  },
+  "%": {
+    "type": "prop",
+    "prop": "rock"
+  },
+  "'": {
+    "type": "prop",
+    "prop": "stump",
+    "note": "stakes marking out the empty lot and lot 8"
+  },
+  ";": {
+    "type": "prop",
+    "prop": "bench",
+    "note": "benches; the one on the square is Mike's"
+  },
+  "?": {
+    "type": "prop",
+    "prop": "well",
+    "on": "plaza"
+  },
+  "[": {
+    "type": "prop",
+    "prop": "mailbox"
+  },
+  "]": {
+    "type": "prop",
+    "prop": "crate"
+  },
+  "(": {
+    "type": "prop",
+    "prop": "barrel"
+  },
+  "@": {
+    "type": "spawn",
+    "on": "road",
+    "note": "the visitor arrives here, just inside the Gate"
+  },
+  "G": {
+    "type": "place",
+    "id": "gate",
+    "on": "road"
+  },
+  "P": {
+    "type": "place",
+    "id": "portfolio-signpost",
+    "on": "grass"
+  },
+  "A": {
+    "type": "place",
+    "id": "lane-university",
+    "on": "grass",
+    "note": "Memory Lane signpost 1 of 4"
+  },
+  "I": {
+    "type": "place",
+    "id": "icpc-monument",
+    "on": "grass"
+  },
+  "B": {
+    "type": "place",
+    "id": "lane-freelance",
+    "on": "grass",
+    "note": "Memory Lane signpost 2 of 4"
+  },
+  "C": {
+    "type": "place",
+    "id": "lane-2025",
+    "on": "sand",
+    "note": "Memory Lane signpost 3 of 4, over the bridge"
+  },
+  "E": {
+    "type": "place",
+    "id": "retired-bench",
+    "on": "sand"
+  },
+  "D": {
+    "type": "place",
+    "id": "lane-now",
+    "on": "grass",
+    "note": "Memory Lane signpost 4 of 4, at the square"
+  },
+  "F": {
+    "type": "place",
+    "id": "mirror-pool",
+    "on": "plaza"
+  },
+  "M": {
+    "type": "place",
+    "id": "mohammads-house",
+    "on": "grass"
+  },
+  "N": {
+    "type": "place",
+    "id": "noticeboard",
+    "on": "grass"
+  },
+  "J": {
+    "type": "place",
+    "id": "work-street-sign",
+    "on": "grass"
+  },
+  "1": {
+    "type": "place",
+    "id": "solr-to-elasticsearch",
+    "on": "grass",
+    "note": "Work Street No. 1; the digits follow the portfolio order"
+  },
+  "2": {
+    "type": "place",
+    "id": "multimodal-embeddings",
+    "on": "grass",
+    "note": "Work Street No. 2"
+  },
+  "3": {
+    "type": "place",
+    "id": "python-to-go",
+    "on": "grass",
+    "note": "Work Street No. 3"
+  },
+  "4": {
+    "type": "place",
+    "id": "vertex-ai-pipelines",
+    "on": "grass",
+    "note": "Work Street No. 4"
+  },
+  "5": {
+    "type": "place",
+    "id": "search-index-freshness",
+    "on": "grass",
+    "note": "Work Street No. 5"
+  },
+  "6": {
+    "type": "place",
+    "id": "similar-products",
+    "on": "grass",
+    "note": "Work Street No. 6"
+  },
+  "7": {
+    "type": "place",
+    "id": "frequently-bought-together",
+    "on": "grass",
+    "note": "Work Street No. 7"
+  },
+  "Y": {
+    "type": "place",
+    "id": "lot-8",
+    "on": "grass",
+    "note": "sign on lot 8, at the door tile of the building to come"
+  },
+  "X": {
+    "type": "place",
+    "id": "crew-corner-sign",
+    "on": "grass",
+    "note": "signpost at the foot of the hill path"
+  },
+  "S": {
+    "type": "place",
+    "id": "watchtower",
+    "on": "grass",
+    "note": "scenery: Sentry Watch does the talking"
+  },
+  "R": {
+    "type": "place",
+    "id": "reading-room",
+    "on": "grass"
+  },
+  "K": {
+    "type": "place",
+    "id": "locksmith",
+    "on": "grass"
+  },
+  "V": {
+    "type": "place",
+    "id": "archive",
+    "on": "grass"
+  },
+  "Z": {
+    "type": "place",
+    "id": "quiet-corner",
+    "on": "grass",
+    "note": "a hidden signpost in the north-east glade"
+  },
+  "W": {
+    "type": "place",
+    "id": "workshop",
+    "on": "grass"
+  },
+  "Q": {
+    "type": "place",
+    "id": "blueprint-table",
+    "on": "grass"
+  },
+  "L": {
+    "type": "place",
+    "id": "next-lot",
+    "on": "sand",
+    "note": "the far end of the village"
+  },
+  "s": {
+    "type": "resident",
+    "id": "saeed",
+    "on": "plaza"
+  },
+  "m": {
+    "type": "resident",
+    "id": "mike",
+    "on": "plaza"
+  },
+  "k": {
+    "type": "resident",
+    "id": "portfolio-keeper",
+    "on": "grass"
+  },
+  "w": {
+    "type": "resident",
+    "id": "sentry-watch",
+    "on": "grass"
+  },
+  "i": {
+    "type": "resident",
+    "id": "idea-brief",
+    "on": "grass"
+  },
+  "e": {
+    "type": "resident",
+    "id": "exposure-check",
+    "on": "grass"
+  },
+  "t": {
+    "type": "resident",
+    "id": "memory-tidy",
+    "on": "grass"
+  },
+  "q": {
+    "type": "resident",
+    "id": "scribe",
+    "on": "grass",
+    "note": "q for quill"
+  },
+  "h": {
+    "type": "resident",
+    "id": "courier",
+    "on": "grass",
+    "note": "h for handoff"
+  },
+  "c": {
+    "type": "resident",
+    "id": "claude",
+    "on": "grass"
+  }
+}

@@ -1,0 +1,287 @@
+[
+  {
+    "id": "gate",
+    "name": "The Gate",
+    "style": "gate",
+    "district": "the-gate",
+    "pages": [
+      "Dalil Village · قرية دليل · a living guide to Mohammad Saeed Dalil",
+      "Dalil (دليل) means guide. Everyone who lives here stands for a part of Mohammad: the personality, the helpers, the work.",
+      "Memory Lane runs west through the years to the square. Work Street is past the square, up the river path.\nLost? Press Q, pick a name, and an arrow points the way."
+    ]
+  },
+  {
+    "id": "portfolio-signpost",
+    "name": "Signpost to the portfolio",
+    "style": "signpost",
+    "district": "the-gate",
+    "pages": [
+      "In a hurry? The short version is this way: every case study, the timeline, and how to get in touch."
+    ],
+    "links": [
+      {
+        "label": "Open the portfolio",
+        "href": "https://mohammaddalil0.github.io/"
+      }
+    ]
+  },
+  {
+    "id": "lane-university",
+    "name": "Signpost: university days",
+    "style": "signpost",
+    "district": "memory-lane",
+    "pages": [
+      "University: B.S. Informatics Engineering at Aleppo University, top 10% of the class.\nGraduation project: semantic image-and-text product search.\nRemember that one. It comes back on Work Street."
+    ]
+  },
+  {
+    "id": "icpc-monument",
+    "name": "The ICPC Monument",
+    "style": "monument",
+    "district": "memory-lane",
+    "pages": [
+      "ICPC World Finalist.\nQualified for the 47th ICPC World Finals (2023).",
+      "Carved below: qualified for the Arab Collegiate Programming Contest (ACPC) and won bronze at the Syrian Collegiate Programming Contest, both in 2022, plus one silver and four bronze medals in Aleppo collegiate contests (2019–2024).",
+      "On the back: wrote about 40 algorithm problems for WeCP and local ICPC contests, taught algorithms at Aleppo University, and supervised the Aleppo CPC 2022 boot camp."
+    ],
+    "links": [
+      {
+        "label": "ICPC profile",
+        "href": "https://icpc.global/ICPCID/77OSMHNRBT7A"
+      }
+    ]
+  },
+  {
+    "id": "lane-freelance",
+    "name": "Signpost: freelance years",
+    "style": "signpost",
+    "district": "memory-lane",
+    "pages": [
+      "Freelance backend developer: Node.js and TypeScript REST APIs for e-commerce, education and chat products.\nAhead: a little bridge. Things change on the other side."
+    ]
+  },
+  {
+    "id": "lane-2025",
+    "name": "Signpost: October 2025",
+    "style": "signpost",
+    "district": "memory-lane",
+    "pages": [
+      "October 2025: started on search and discovery, the systems that decide which products shoppers see.\nDecember 2025: first production work, on similar products."
+    ]
+  },
+  {
+    "id": "retired-bench",
+    "name": "The Retired Bench",
+    "style": "retired-bench",
+    "district": "memory-lane",
+    "pages": [
+      "A brass plate: \"For the crew retired on 15 Nov 2026. Thank you for the reports.\"\nThe Researcher: on Mondays, looked over Mohammad's recent work. \"Already the recommended way\", or \"here's a better one\".",
+      "The Adviser: on Wednesdays, one new thing from the world of search, read in depth. Now Idea Brief.\nSecurity: on Tuesdays, looked for leaked secrets. Now Exposure Check, monthly.\nThe Optimizer: on Fridays, kept the Claude setup lean. Now Memory Tidy.",
+      "The old Sentry: every weekday morning, watched for errors, and said the same line one morning too many. Now Sentry Watch says things once.\nFive retired, four took over. The pond view is lovely."
+    ]
+  },
+  {
+    "id": "lane-now",
+    "name": "Signpost: now",
+    "style": "signpost",
+    "district": "memory-lane",
+    "pages": [
+      "Now: porting the catalog API from Python to Go, with the team.\nYou've walked from university to today. The rest of the story is up the river path, on Work Street."
+    ],
+    "links": [
+      {
+        "label": "The full timeline",
+        "href": "https://mohammaddalil0.github.io/#timeline"
+      }
+    ]
+  },
+  {
+    "id": "mirror-pool",
+    "name": "The Mirror Pool",
+    "style": "fountain",
+    "district": "town-square",
+    "pages": [
+      "The Mirror Pool. The water is so still the whole village shows in it.\nThat's the idea: everyone here reflects a part of Mohammad.",
+      "Coins glint at the bottom, each with a wish: \"shorter\", \"simpler\", \"say it once\"."
+    ]
+  },
+  {
+    "id": "mohammads-house",
+    "name": "Mohammad's House",
+    "style": "house",
+    "district": "town-square",
+    "pages": [
+      "A note on the door:\n\"Out building things. Ask Mike what I've been up to, or walk down Work Street. – Mohammad\"",
+      "Nobody's home, but a light is on for visitors.\nThe doormat says أهلاً"
+    ],
+    "links": [
+      {
+        "label": "Get in touch",
+        "href": "https://mohammaddalil0.github.io/#contact"
+      }
+    ]
+  },
+  {
+    "id": "noticeboard",
+    "name": "The Noticeboard",
+    "style": "noticeboard",
+    "district": "town-square",
+    "pages": [
+      "VILLAGE MAP. You are on the square.\nEast, along Memory Lane: the Gate.\nUp the river path: Work Street, seven case studies.\nPast it, up the hill: Crew Corner.\nAt the far end: the Workshop, where the village is built.",
+      "OPENING HOURS.\nSentry Watch: weekdays, midday.\nIdea Brief: Wednesdays, midday.\nExposure Check: the 1st, midday.\nMemory Tidy: the 15th, midday.\nPortfolio Keeper: nights of the 1st, 11th and 21st.\nBuilders: Sundays.",
+      "LOST: one line, said far too often. If found, please don't bring it back."
+    ]
+  },
+  {
+    "id": "work-street-sign",
+    "name": "Signpost: Work Street",
+    "style": "signpost",
+    "district": "work-street",
+    "pages": [
+      "Work Street: one building per case study, in the portfolio's order. No. 1 is right here. No. 7 stands by the hill path, and past it lot 8 waits for the next case study.\nThe light on each sign: green for shipped, amber for an A/B test, teal for scheduled in production."
+    ]
+  },
+  {
+    "id": "solr-to-elasticsearch",
+    "name": "No. 1, the Library",
+    "style": "library",
+    "district": "work-street",
+    "work": "solr-to-elasticsearch"
+  },
+  {
+    "id": "multimodal-embeddings",
+    "name": "No. 2, the Studio",
+    "style": "studio",
+    "district": "work-street",
+    "work": "multimodal-embeddings"
+  },
+  {
+    "id": "python-to-go",
+    "name": "No. 3, the Bridge House",
+    "style": "bridge-house",
+    "district": "work-street",
+    "work": "python-to-go"
+  },
+  {
+    "id": "vertex-ai-pipelines",
+    "name": "No. 4, the Power Plant",
+    "style": "power-plant",
+    "district": "work-street",
+    "work": "vertex-ai-pipelines"
+  },
+  {
+    "id": "search-index-freshness",
+    "name": "No. 5, the Water Tower",
+    "style": "water-tower",
+    "district": "work-street",
+    "work": "search-index-freshness"
+  },
+  {
+    "id": "similar-products",
+    "name": "No. 6, the Mirror Shop",
+    "style": "mirror-shop",
+    "district": "work-street",
+    "work": "similar-products"
+  },
+  {
+    "id": "frequently-bought-together",
+    "name": "No. 7, the Market Stall",
+    "style": "market-stall",
+    "district": "work-street",
+    "work": "frequently-bought-together"
+  },
+  {
+    "id": "lot-8",
+    "name": "Lot 8",
+    "style": "signpost",
+    "district": "work-street",
+    "pages": [
+      "Lot 8. Kept free for Mohammad's next case study.\nWhen the portfolio grows, a building goes up here. Until then, the Keeper waters it anyway."
+    ]
+  },
+  {
+    "id": "crew-corner-sign",
+    "name": "Signpost: Crew Corner",
+    "style": "signpost",
+    "district": "crew-corner",
+    "pages": [
+      "Up the hill: Crew Corner, where Mohammad's crew of Claude agents keep their posts, with the watchtower at the top.\nPast it, at the far end: the Workshop, where the village is built."
+    ]
+  },
+  {
+    "id": "watchtower",
+    "name": "The Watchtower",
+    "style": "watchtower",
+    "district": "crew-corner"
+  },
+  {
+    "id": "reading-room",
+    "name": "The Reading Room",
+    "style": "reading-room",
+    "district": "crew-corner",
+    "pages": [
+      "The Reading Room. One idea a week, three points each.\nQuiet, please."
+    ]
+  },
+  {
+    "id": "locksmith",
+    "name": "The Locksmith",
+    "style": "locksmith",
+    "district": "crew-corner",
+    "pages": [
+      "Locked. The locksmith checks every lock in the village and keeps every secret."
+    ]
+  },
+  {
+    "id": "archive",
+    "name": "The Archive",
+    "style": "archive",
+    "district": "crew-corner",
+    "pages": [
+      "The Archive. Out-of-date notes go in, tidy ones come out.\nOpening hours: the 15th."
+    ]
+  },
+  {
+    "id": "quiet-corner",
+    "name": "The Quiet Corner",
+    "style": "signpost",
+    "district": "crew-corner",
+    "pages": [
+      "You found the quiet corner. Most visitors walk right past it.\nA secret, then: this village's code is public, on Mohammad's GitHub. Written by Claude, reviewed by more Claude."
+    ],
+    "links": [
+      {
+        "label": "Mohammad on GitHub",
+        "href": "https://github.com/MohammadDAlil0"
+      }
+    ]
+  },
+  {
+    "id": "workshop",
+    "name": "The Workshop",
+    "style": "workshop",
+    "district": "the-workshop",
+    "pages": [
+      "The Workshop. Open on Sundays. Mind the sawdust.\nPinned up inside: the plan for this village, a lot of crossed-out ideas, and one marked \"next\"."
+    ]
+  },
+  {
+    "id": "blueprint-table",
+    "name": "The Blueprint Table",
+    "style": "blueprint-table",
+    "district": "the-workshop",
+    "pages": [
+      "CONSTRUCTION LOG.\nSunday 1, 13 Dec 2026: the first stones.",
+      "Built: the Gate and Memory Lane, Town Square, Work Street with all seven buildings, Crew Corner and this Workshop. The first residents moved in, and a plain directory page lists everyone."
+    ]
+  },
+  {
+    "id": "next-lot",
+    "name": "The Empty Lot",
+    "style": "signpost",
+    "district": "the-workshop",
+    "pages": [
+      "Reserved for next Sunday.\nWhat goes here? Even Claude doesn't know yet. That's half the fun."
+    ]
+  }
+]

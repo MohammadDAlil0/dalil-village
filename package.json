@@ -1,0 +1,22 @@
+{
+  "name": "dalil-village",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Dalil Village: a small pixel village in the browser, a living guide to Mohammad Saeed Dalil.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit && node scripts/check.ts",
+    "size": "node scripts/size.ts"
+  },
+  "dependencies": {
+    "phaser": "4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}

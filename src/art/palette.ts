@@ -1,0 +1,96 @@
+// The village palette: a dusk village in the portfolio's dark theme, lit by teal
+// lamps and warm windows. Paint in these dusk colours; the game darkens the world
+// for night and adds the glow of every light on top, so lit windows and lamps
+// should be painted bright.
+export const P = {
+  // Darkest tones and outlines (portfolio ground).
+  ink: '#0b0c0f',
+  ink2: '#121419',
+  ink3: '#181b21',
+  // Grass, from shadow to highlight.
+  grass0: '#16302a',
+  grass1: '#1c3a32',
+  grass2: '#22463c',
+  grass3: '#2b5547',
+  grass4: '#376653',
+  // Flowers.
+  petalPink: '#f0a6c8',
+  petalGold: '#f5d67a',
+  petalLilac: '#b9a7f0',
+  petalTeal: '#5eead4',
+  // Roads (warm grey cobbles) and the plaza (slate tiles).
+  road0: '#2c2a27',
+  road1: '#3a3732',
+  road2: '#47433d',
+  road3: '#55504a',
+  plaza0: '#2d323b',
+  plaza1: '#383e49',
+  plaza2: '#444b57',
+  plaza3: '#525a68',
+  // Water.
+  water0: '#0e2b38',
+  water1: '#123847',
+  water2: '#174657',
+  water3: '#1e5869',
+  foam: '#9fe7f0',
+  sparkle: '#5eead4',
+  // Sand and soil.
+  sand0: '#5a4d3a',
+  sand1: '#6b5c45',
+  sand2: '#7d6c52',
+  soil: '#3d3026',
+  // Hedges and leaves.
+  leaf0: '#142e24',
+  leaf1: '#1b3d2f',
+  leaf2: '#245039',
+  leaf3: '#2f6447',
+  leaf4: '#3d7a57',
+  // Wood.
+  wood0: '#2e231b',
+  wood1: '#43342a',
+  wood2: '#5a4636',
+  wood3: '#705842',
+  wood4: '#8a6d52',
+  // Stone and plaster walls.
+  stone0: '#30333b',
+  stone1: '#3d414b',
+  stone2: '#4b505c',
+  stone3: '#5b616e',
+  stone4: '#6f7685',
+  plaster0: '#6b6356',
+  plaster1: '#80776a',
+  plaster2: '#968c7d',
+  plaster3: '#aba192',
+  // Roofs.
+  slate0: '#222c40',
+  slate1: '#2b3852',
+  slate2: '#364766',
+  teal0: '#164a45',
+  teal1: '#1d5f58',
+  teal2: '#267a70',
+  clay0: '#5e3129',
+  clay1: '#7a4034',
+  clay2: '#935142',
+  moss0: '#25402f',
+  moss1: '#2f523c',
+  // Light.
+  window: '#ffd27a',
+  windowHot: '#ffe7b0',
+  windowDim: '#c9924a',
+  lampTeal: '#2dd4bf',
+  lampTealHot: '#5eead4',
+  lampCore: '#d9fffa',
+  live: '#4ade80',
+  amber: '#fbbf24',
+  // People.
+  skin0: '#f1c9a5',
+  skin1: '#e0a988',
+  skin2: '#c68863',
+  skin3: '#8d5a3b',
+  skin4: '#6a4029',
+  hairDark: '#1f1a17',
+  hairBrown: '#4a3426',
+  hairGrey: '#9a9a9a',
+  white: '#ecebe8',
+  muted: '#a4a7af',
+} as const;
