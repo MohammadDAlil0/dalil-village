@@ -50,7 +50,7 @@ export function scriptFor(kind: 'resident' | 'place', id: string): DialogScript 
     const status = STATUS[w.status];
     return {
       speaker: w.title,
-      role: `${status.label} · ${w.period}`,
+      role: `No. ${w.order} · ${status.label} · ${w.period}`,
       status: { label: status.label, color: status.color },
       pages: [w.summary, w.flavor],
       links: [{ label: 'Open case study', href: workHref(w.slug) }],
@@ -67,7 +67,10 @@ export function promptFor(kind: 'resident' | 'place', id: string): string {
   }
   const p = placeById.get(id);
   if (!p) return '';
-  if (p.work) return workBySlug.get(p.work)?.title ?? p.name;
+  if (p.work) {
+    const w = workBySlug.get(p.work);
+    return w ? `No. ${w.order} · ${w.title}` : p.name;
+  }
   return p.name;
 }
 

@@ -30,7 +30,9 @@ export function boot(keys: Input, sound: Sound, ui: UI, shot: Shot | null): Prom
     banner: false,
     audio: { noAudio: true },
     input: { keyboard: false, mouse: false, touch: false, gamepad: false },
-    render: { smoothPixelArt: true, antialias: true },
+    // maxTextures 1: Phaser compiles a batch shader per texture count it meets; with one texture
+    // per batch only one is ever built, so walking never stalls on a shader compile.
+    render: { smoothPixelArt: true, antialias: true, maxTextures: 1 },
     scale: { mode: Phaser.Scale.ScaleModes.NONE, ...size(), zoom: 1 / dpr() },
     scene: [scene],
   });

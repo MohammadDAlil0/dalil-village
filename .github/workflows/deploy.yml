@@ -7,11 +7,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# The standard Pages set (ADR-001): read the code, publish Pages, sign the deployment.
+# Least privilege: the workflow reads the code; only the deploy job may publish Pages and sign.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -21,6 +19,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read # configure-pages reads the Pages settings
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -44,6 +45,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      pages: write # publish to Pages
+      id-token: write # sign the deployment
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

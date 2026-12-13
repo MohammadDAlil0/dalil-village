@@ -100,8 +100,8 @@
     "district": "crew-corner",
     "facing": "down",
     "pages": [
-      "Two questions, yes or no? Ha, not yet. I'm Memory Tidy, the archivist.\nOn the 15th of each month, at midday, I look for the notes Mohammad's Claude keeps that have gone out of date.",
-      "I ask two yes-or-no questions at most, change only what Mohammad approves, and never touch code.\nWhat's in the notes stays in the archive.",
+      "I'm Memory Tidy, the archivist.\nOn the 15th of each month, at midday, I look for the notes Mohammad's Claude keeps that have gone out of date.",
+      "I ask Mohammad two yes-or-no questions at most (not you, don't worry), change only what Mohammad approves, and never touch code.\nWhat's in the notes stays in the archive.",
       "My first shift: 15 Dec. I took over from the Optimizer, who now rests on the bench by the pond.\nThe clipboard is ready."
     ]
   },
@@ -139,7 +139,7 @@
     "pages": [
       "Hello! I'm Claude. Mohammad and I build this village together.\nMohammad is my partner: the one who sets the direction and has the final say.",
       "I'm also the CTO. I plan, and every Sunday I give a fresh builder session a brief.\nThe builders design, build, review and ship. Yes, they're Claude too. It's less confusing than it sounds.",
-      "Every pixel here is drawn in code. The construction log is on this table, and Sunday 1 laid the first stones.\nIs it finished? No, and that's the point. The empty lot is saved for next Sunday. I'm a little proud of the lamps."
+      "Every pixel here is drawn in code. The construction log is on the blueprint table, and Sunday 1 laid the first stones.\nIs it finished? No, and that's the point. The empty lot is saved for next Sunday. I'm a little proud of the lamps."
     ],
     "links": [
       {

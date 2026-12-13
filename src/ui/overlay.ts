@@ -47,6 +47,8 @@ export class Hud {
     this.sound.addEventListener('click', h.sound);
     this.time = el('button', { type: 'button', title: 'Time of day (N)' }, 'Time', el('kbd', {}, 'N'));
     this.time.addEventListener('click', h.time);
+    // Clicking with the mouse leaves no focus behind, so Enter and Space keep talking, not re-pressing.
+    for (const b of [where, this.sound, this.time]) b.addEventListener('mousedown', (e) => e.preventDefault());
     const dir = el('a', { href: directoryHref }, 'Directory');
     parent.append(
       el('div', { class: 'hud' }, el('div', { class: 'hud-name' }, name), el('nav', { class: 'hud-buttons', 'aria-label': 'Village' }, where, this.sound, this.time, dir)),

@@ -125,7 +125,7 @@ export class Dialog {
     this.text.textContent = '';
     this.typing = true;
     this.startedAt = performance.now();
-    this.hint.textContent = 'any key: skip';
+    this.hint.textContent = 'E: skip · Esc: close';
     this.foot.append(this.hint);
     const tick = () => {
       const want = Math.min(this.glyphs.length, Math.floor(((performance.now() - this.startedAt) / 1000) * CHARS_PER_SECOND) + 1);
@@ -167,8 +167,10 @@ export class Dialog {
       this.select(0);
       this.choicesAt = performance.now();
       this.hint.textContent = '←/→ choose · E: pick · Esc: close';
+      const labels = this.choices.map((c) => c.textContent?.replace(' ↗', '')).join(', ');
+      this.live.textContent += ` Choices: ${labels}. Left and right arrows choose; E picks.`;
     } else {
-      this.hint.textContent = last ? 'E: close · Esc' : 'E: next · Esc: close';
+      this.hint.textContent = last ? 'E or Esc: close' : 'E: next · Esc: close';
     }
     this.foot.append(this.hint);
   }

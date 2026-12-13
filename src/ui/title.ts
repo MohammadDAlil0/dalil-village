@@ -11,6 +11,7 @@ export class Title {
   private started = false;
   private loading = false;
   private wanted = false;
+  private broken = false;
 
   constructor(parent: HTMLElement, site: Site, directoryHref: string, onStart: () => void) {
     this.onStart = onStart;
@@ -90,11 +91,12 @@ export class Title {
   /** The game could not load: point to the directory instead. */
   failed(): void {
     this.loading = true;
+    this.broken = true;
     this.startButton.replaceChildren('The village didn’t load. Try reloading, or read the directory.');
   }
 
   start(): void {
-    if (this.started) return;
+    if (this.started || this.broken) return;
     if (this.loading) {
       this.wanted = true;
       this.setLoading(true);

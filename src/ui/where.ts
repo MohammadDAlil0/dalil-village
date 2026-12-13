@@ -92,6 +92,8 @@ export class WhereIs {
     if (!this.items.length) return;
     this.selected = (i + this.items.length) % this.items.length;
     this.items.forEach((it, j) => it.button.setAttribute('aria-selected', String(j === this.selected)));
-    this.items[this.selected]!.button.scrollIntoView({ block: 'nearest' });
+    const button = this.items[this.selected]!.button;
+    button.scrollIntoView({ block: 'nearest' });
+    if (this.open) button.focus({ preventScroll: true });
   }
 }
