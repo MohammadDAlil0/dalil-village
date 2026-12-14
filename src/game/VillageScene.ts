@@ -1,19 +1,21 @@
 // The village: ground, props, places, residents and the visitor, with y-sorted
 // depth, a following camera, day and night, and talking.
 import Phaser from 'phaser';
-import { CONTENT, promptFor, scriptFor, statusFor } from '../content/index.ts';
+import { CONTENT, nameFor, promptFor, statusFor } from '../content/index.ts';
 import { layoutWorld, type Interactable, type World } from '../world/layout.ts';
-import { TILE } from '../world/catalog.ts';
+import { TILE, type StyleId } from '../world/catalog.ts';
 import { CHARACTERS } from '../art/characters.ts';
 import { PROP_ART } from '../art/props.ts';
 import { PLACE_ART } from '../art/places.ts';
-import { buildTextures, TERRAIN_FRAMES } from './textures.ts';
+import { buildTextures, placeKey, TERRAIN_FRAMES } from './textures.ts';
 import { HURRY, SPEED, Walker } from './movement.ts';
-import { Lighting, TIME_LABEL, collectLights, type TimeMode } from './lighting.ts';
+import { Lighting, collectLights, type TimeMode } from './lighting.ts';
 import type { Action, Input } from './input.ts';
 import type { UI } from '../ui/index.ts';
 import type { Sound } from '../audio/sound.ts';
 import { reducedMotion } from '../ui/dom.ts';
+import { s } from '../i18n/strings.ts';
+import type { Lang } from '../i18n/lang.ts';
 
 type Facing = 'down' | 'up' | 'side';
 
@@ -25,6 +27,10 @@ export class VillageScene extends Phaser.Scene {
   shot: { x: number; y: number; mode: TimeMode } | null = null;
   /** Called once the village is built and the scene can take input. */
   onReady: (() => void) | null = null;
+  /** The language of every word the scene shows: prompts, dialogs, notices and the gate's lettering. */
+  lang: Lang = 'en';
+  /** main.ts's language, read when the village is built (the visitor may switch while it loads). */
+  private readonly langAtStart: () => Lang;
   private world!: World;
   private walker!: Walker;
   private player!: Phaser.GameObjects.Sprite;
@@ -33,18 +39,23 @@ export class VillageScene extends Phaser.Scene {
   private target: Interactable | null = null;
   private playing = false;
   private residentSprites = new Map<string, Phaser.GameObjects.Sprite>();
-  private guide: { x: number; y: number; until: number; name: string } | null = null;
+  /** Places with lettering (the gate): their texture follows the language. */
+  private lettered: { sprite: Phaser.GameObjects.Sprite; style: StyleId }[] = [];
+  /** The "Where is…?" destination: kept as kind and id, so its name is looked up in the current language. */
+  private guide: { x: number; y: number; until: number; kind: 'resident' | 'place'; id: string } | null = null;
   private stepAt = 0;
   private firstFrame = false;
   private readonly reduced = reducedMotion();
 
-  constructor(keys: Input, sound: Sound) {
+  constructor(keys: Input, sound: Sound, lang: () => Lang) {
     super('village');
     this.keys = keys;
     this.sound2 = sound;
+    this.langAtStart = lang;
   }
 
   create(): void {
+    this.lang = this.langAtStart();
     const world = (this.world = layoutWorld(CONTENT));
     if (world.errors.length) console.warn('Dalil Village content problems:\n' + world.errors.join('\n'));
     this.walker = new Walker(world.solid, world.width, world.height);
@@ -80,8 +91,9 @@ export class VillageScene extends Phaser.Scene {
       const style = pl.place.style;
       const x = pl.x * TILE;
       const y = (pl.y + pl.def.h) * TILE;
-      const key = `place:${style}`;
+      const key = placeKey(style, this.lang);
       const s = this.add.sprite(x, y, key, '0').setOrigin(0, 1).setDepth(y);
+      if (PLACE_ART[style].paintAr) this.lettered.push({ sprite: s, style });
       const frames = pl.def.frames ?? 1;
       if (frames > 1 && !this.reduced) {
         const anim = `anim:${style}`;
@@ -95,7 +107,7 @@ export class VillageScene extends Phaser.Scene {
         }
         s.play(anim);
       }
-      const status = statusFor(pl.place.id);
+      const status = statusFor(pl.place.id, this.lang);
       const lamp = PLACE_ART[style].statusLamp;
       if (status && lamp) {
         const top = y - (pl.def.h * TILE + pl.def.overhang);
@@ -147,7 +159,7 @@ export class VillageScene extends Phaser.Scene {
     // Light and dark.
     const statusColors = new Map<string, string>();
     for (const pl of world.places) {
-      const st = statusFor(pl.place.id);
+      const st = statusFor(pl.place.id, this.lang);
       if (st) statusColors.set(pl.place.id, st.color);
     }
     this.lighting = new Lighting(this, world, collectLights(world, statusColors), this.reduced);
@@ -160,8 +172,7 @@ export class VillageScene extends Phaser.Scene {
     this.fitZoom();
     this.scale.on('resize', () => this.fitZoom());
 
-    this.keys.onPress((action) => this.act(action));
-
+    // Key presses arrive through act(), from main.ts (which handles the language key first).
     if (this.shot) {
       cam.stopFollow();
       cam.centerOn(this.shot.x * TILE, this.shot.y * TILE);
@@ -174,6 +185,15 @@ export class VillageScene extends Phaser.Scene {
   beginPlay(): void {
     this.playing = true;
     this.ui.hint.flash();
+  }
+
+  /**
+   * English or Arabic, from main.ts: the gate's lettering swaps to the other baked texture, and
+   * prompts and notices use the new language from the next frame on. The canvas is never mirrored.
+   */
+  setLanguage(lang: Lang): void {
+    this.lang = lang;
+    for (const { sprite, style } of this.lettered) sprite.setTexture(placeKey(style, lang), '0');
   }
 
   update(time: number, delta: number): void {
@@ -234,7 +254,7 @@ export class VillageScene extends Phaser.Scene {
         return this.talk();
       case 'where':
         ui.where.show(
-          (t) => this.guideTo(t.kind, t.id, t.name),
+          (t) => this.guideTo(t.kind, t.id),
           () => {},
         );
         return true;
@@ -243,7 +263,7 @@ export class VillageScene extends Phaser.Scene {
         return true;
       case 'time': {
         const mode = this.lighting.cycle();
-        ui.toast.say(`Time of day: ${TIME_LABEL[mode]}`);
+        ui.toast.say(s(this.lang, 'toast.time', { time: s(this.lang, `time.${mode}`) }));
         return true;
       }
       case 'cancel':
@@ -261,20 +281,20 @@ export class VillageScene extends Phaser.Scene {
   private talk(): boolean {
     const t = this.target;
     if (!t || !this.playing) return false;
-    const script = scriptFor(t.kind, t.id);
-    if (!script || !script.pages.length) return false;
-    this.player.anims.stop();
-    this.player.setFrame(`${this.facing}0`);
-    this.ui.prompt.hide();
     const sprite = t.kind === 'resident' ? this.residentSprites.get(t.id) : undefined;
-    // Residents turn toward the visitor, and back to their usual way when the talk ends.
-    if (sprite) sprite.setFlipX(this.player.x < sprite.x - 2);
-    this.sound2.blip();
-    this.ui.dialog.open(
-      script,
+    // The dialog keeps who is talking (kind and id), so a language switch can fetch their words again.
+    const opened = this.ui.dialog.open(
+      { kind: t.kind, id: t.id },
       () => sprite?.setFlipX(sprite.getData('idleFlip') === true),
       () => this.sound2.blip(true),
     );
+    if (!opened) return false;
+    this.player.anims.stop();
+    this.player.setFrame(`${this.facing}0`);
+    this.ui.prompt.hide();
+    // Residents turn toward the visitor, and back to their usual way when the talk ends.
+    if (sprite) sprite.setFlipX(this.player.x < sprite.x - 2);
+    this.sound2.blip();
     return true;
   }
 
@@ -305,17 +325,17 @@ export class VillageScene extends Phaser.Scene {
       return;
     }
     const { x, y } = this.toScreen(this.player.x, this.player.y - 27);
-    const status = best.kind === 'place' ? statusFor(best.id) : null;
-    this.ui.prompt.show(promptFor(best.kind, best.id), x, y, status?.color);
+    const status = best.kind === 'place' ? statusFor(best.id, this.lang) : null;
+    this.ui.prompt.show(promptFor(best.kind, best.id, this.lang), x, y, status?.color);
   }
 
   // ---------------------------------------------------------------- where is...?
 
-  private guideTo(kind: 'resident' | 'place', id: string, name: string): void {
+  private guideTo(kind: 'resident' | 'place', id: string): void {
     const it = this.world.interactables.find((i) => i.kind === kind && i.id === id);
     if (!it) return;
-    this.guide = { x: it.ax, y: it.ay, until: this.time.now + 45_000, name };
-    this.ui.toast.say(`Follow the arrow to ${name}`);
+    this.guide = { x: it.ax, y: it.ay, until: this.time.now + 45_000, kind, id };
+    this.ui.toast.say(s(this.lang, 'toast.follow', { name: nameFor(kind, id, this.lang) }));
   }
 
   private updateGuide(time: number): void {
@@ -324,7 +344,7 @@ export class VillageScene extends Phaser.Scene {
     const dx = g.x - this.player.x;
     const dy = g.y - (this.player.y - 8);
     if (Math.hypot(dx, dy) < 30 || time > g.until) {
-      if (time <= g.until) this.ui.toast.say(`${g.name} is here`);
+      if (time <= g.until) this.ui.toast.say(s(this.lang, 'toast.here', { name: nameFor(g.kind, g.id, this.lang) }));
       this.guide = null;
       this.ui.guide.hide();
       return;
@@ -338,7 +358,7 @@ export class VillageScene extends Phaser.Scene {
   private toggleSound(): void {
     const on = this.sound2.toggle();
     this.ui.hud.setSound(on);
-    this.ui.toast.say(on ? 'Sound on' : 'Sound off');
+    this.ui.toast.say(s(this.lang, on ? 'sound.on' : 'sound.off'));
   }
 
   private nearestFountain(): number {

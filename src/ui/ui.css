@@ -1,4 +1,6 @@
-/* Dalil Village UI: the portfolio's dark palette, system fonts (no web fonts). */
+/* Dalil Village UI: the portfolio's dark palette, system fonts (no web fonts). English or Arabic:
+   main.ts sets lang and dir on <html> and #ui; right-to-left uses logical properties, :lang(ar)
+   and [dir='rtl'] here (never style attributes). */
 :root {
   --bg: #0b0c0f;
   --surface: #121419;
@@ -9,11 +11,17 @@
   --accent: #2dd4bf;
   --accent-strong: #5eead4;
   --live: #4ade80;
-  --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', 'Geeza Pro',
-    'Helvetica Neue', Arial, sans-serif;
+  --sans-latin: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+  /* Arabic system fonts before the generic family: Windows, then Apple, then Linux and Android. */
+  --sans-arabic: 'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', 'Noto Naskh Arabic', system-ui, sans-serif;
+  --sans: var(--sans-latin);
   --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   color-scheme: dark;
 }
+[lang='en'] { --sans: var(--sans-latin); font-family: var(--sans); }
+[lang='ar'] { --sans: var(--sans-arabic); font-family: var(--sans); }
+/* Arabic letters join: never spaced apart, slanted or upper-cased. */
+:lang(ar) { letter-spacing: normal; font-style: normal; text-transform: none; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); }
 body { overflow: hidden; }
@@ -24,7 +32,7 @@ body { overflow: hidden; }
   clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 .sr-only:focus-visible {
-  position: fixed; top: 8px; left: 8px; z-index: 40; width: auto; height: auto; margin: 0; padding: 6px 10px; clip: auto;
+  position: fixed; inset-block-start: 8px; inset-inline-start: 8px; z-index: 40; width: auto; height: auto; margin: 0; padding: 6px 10px; clip: auto;
   overflow: visible; white-space: normal; background: var(--surface); color: var(--accent-strong); border-radius: 8px;
 }
 a { color: var(--accent-strong); }
@@ -46,14 +54,23 @@ kbd {
   border-radius: 18px; background: rgba(18, 20, 25, 0.88); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 .title-logo { display: block; margin: 0 auto 10px; image-rendering: pixelated; width: min(100%, 462px); height: auto; }
-.title-ar { font-size: 1.6rem; color: var(--accent-strong); margin: 2px 0 6px; font-weight: 600; }
+/* قرية دليل is 44 px wide (with its shadow), not 81: 6 screen px per pixel, about the Latin logo's scale. */
+.title-wordmark { width: min(100%, 264px); }
+.title-top { display: flex; justify-content: flex-end; margin: -14px -12px 4px; }
+.title-lang {
+  font: 500 0.8rem var(--sans); color: var(--text); background: transparent; border: 1px solid var(--border);
+  border-radius: 10px; padding: 4px 9px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center;
+}
+.title-lang:hover { border-color: #3a3f49; }
+.title-lang kbd { font-size: 0.72em; }
 .title-tagline { margin: 0 0 6px; font-size: 1.02rem; }
 .title-about { margin: 0 auto 16px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; max-width: 44ch; }
+.title-about:lang(ar) { line-height: 1.7; }
 .title-controls {
-  display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; text-align: left; margin: 0 auto 18px; width: fit-content;
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; text-align: start; margin: 0 auto 18px; width: fit-content;
   font-size: 0.88rem; color: var(--muted);
 }
-.title-controls dt { text-align: right; white-space: nowrap; }
+.title-controls dt { text-align: end; white-space: nowrap; }
 .title-controls dd { margin: 0; }
 .start {
   font: 600 1rem var(--sans); color: #06201c; background: var(--accent); border: 0; border-radius: 999px;
@@ -82,8 +99,9 @@ kbd {
   transition: opacity 0.8s ease; white-space: nowrap;
 }
 .hint.hidden { opacity: 0; }
+/* Above the title card (30), so the switch's notice shows on it too; below the skip link (40). */
 .toast {
-  position: fixed; left: 50%; top: 52px; transform: translateX(-50%); z-index: 25; pointer-events: none;
+  position: fixed; left: 50%; top: 52px; transform: translateX(-50%); z-index: 35; pointer-events: none;
   font-size: 0.86rem; color: var(--text); background: rgba(18, 20, 25, 0.92); border: 1px solid var(--border);
   padding: 6px 12px; border-radius: 10px; transition: opacity 0.3s ease;
 }
@@ -93,7 +111,7 @@ kbd {
 .prompt {
   position: fixed; z-index: 12; transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap;
   display: flex; align-items: center; gap: 7px; font-size: 0.86rem; color: var(--text);
-  background: rgba(11, 12, 15, 0.82); border: 1px solid var(--border); padding: 4px 9px 4px 5px; border-radius: 10px;
+  background: rgba(11, 12, 15, 0.82); border: 1px solid var(--border); padding-block: 4px; padding-inline: 5px 9px; border-radius: 10px;
   max-width: min(80vw, 460px);
 }
 .prompt span { overflow: hidden; text-overflow: ellipsis; }
@@ -111,8 +129,10 @@ kbd {
 .dialog-speaker { font-weight: 700; color: var(--accent-strong); font-size: 1rem; }
 .dialog-role { color: var(--muted); font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px; }
 .dialog-role .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
-.dialog-page { margin-left: auto; color: var(--muted); font: 0.78rem var(--mono); }
-.dialog-text { margin: 0; min-height: 4.6em; font-size: 1.02rem; line-height: 1.55; white-space: pre-line; unicode-bidi: plaintext; }
+.dialog-page { margin-inline-start: auto; color: var(--muted); font: 0.78rem var(--mono); }
+/* Its dir is set from the language (never auto); isolate keeps a line that starts with Latin right to left. */
+.dialog-text { margin: 0; min-height: 4.6em; font-size: 1.02rem; line-height: 1.55; white-space: pre-line; unicode-bidi: isolate; }
+.dialog-text:lang(ar) { line-height: 1.75; }
 .dialog-foot { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .choice {
   font: 600 0.92rem var(--sans); color: var(--text); background: var(--surface-2); border: 1px solid var(--border);
@@ -123,7 +143,8 @@ kbd {
 .choice:hover { border-color: var(--accent); }
 .choice[aria-selected='true'] { border-color: var(--accent); color: var(--accent-strong); box-shadow: 0 0 0 1px var(--accent) inset; }
 .choice[aria-selected='true']::before { content: '▸ '; }
-.dialog-hint { margin-left: auto; color: var(--muted); font-size: 0.78rem; }
+[dir='rtl'] .choice[aria-selected='true']::before { content: '◂ '; }
+.dialog-hint { margin-inline-start: auto; color: var(--muted); font-size: 0.78rem; }
 
 /* Where is...? */
 .where {
@@ -137,8 +158,9 @@ kbd {
 .where-card h2 { margin: 0 0 4px; font-size: 1.05rem; color: var(--accent-strong); }
 .where-card p { margin: 0 0 12px; color: var(--muted); font-size: 0.86rem; }
 .where-card h3 { margin: 12px 0 4px; font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.where-card h3:lang(ar) { text-transform: none; letter-spacing: normal; }
 .where-item {
-  display: flex; width: 100%; gap: 8px; align-items: baseline; text-align: left; font: 0.92rem var(--sans); color: var(--text);
+  display: flex; width: 100%; gap: 8px; align-items: baseline; text-align: start; font: 0.92rem var(--sans); color: var(--text);
   background: transparent; border: 1px solid transparent; border-radius: 9px; padding: 5px 8px; cursor: pointer;
 }
 .where-item small { color: var(--muted); }
@@ -153,6 +175,10 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   .title, .hint, .toast { transition: none; }
   .start .blink { animation: none; }
+}
+/* Narrow windows: the HUD's buttons can wrap onto a second row (to about 92px), so the toast goes below it. */
+@media (max-width: 600px) {
+  .toast { top: 100px; }
 }
 @media (max-width: 520px) {
   .hud-name { display: none; }

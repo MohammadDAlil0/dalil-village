@@ -43,6 +43,11 @@ export interface ArtLight {
  */
 export interface PlaceArt {
   paint(ctx: CanvasRenderingContext2D, frame: number): void;
+  /**
+   * Places with lettering only (one frame): the same art lettered in Arabic. The game bakes both
+   * at start-up and swaps them when the language changes.
+   */
+  paintAr?(ctx: CanvasRenderingContext2D, frame: number): void;
   /** Lights relative to one frame's top-left corner. */
   lights: ArtLight[];
   /**

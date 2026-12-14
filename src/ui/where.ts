@@ -2,7 +2,10 @@
 // and an arrow beside the visitor points the way.
 import type { Content } from '../content/types.ts';
 import type { Action } from '../game/input.ts';
-import { el } from './dom.ts';
+import type { Lang } from '../i18n/lang.ts';
+import { s } from '../i18n/strings.ts';
+import { nameFor } from '../content/index.ts';
+import { el, rich } from './dom.ts';
 
 export interface WhereTarget {
   kind: 'resident' | 'place';
@@ -10,53 +13,87 @@ export interface WhereTarget {
   name: string;
 }
 
+interface Item {
+  button: HTMLButtonElement;
+  name: HTMLElement;
+  /** A resident's role, under the name. */
+  role: HTMLElement | null;
+  target: WhereTarget;
+}
+
 export class WhereIs {
   private readonly root: HTMLElement;
-  private readonly items: { button: HTMLButtonElement; target: WhereTarget }[] = [];
+  private readonly card: HTMLElement;
+  private readonly heading = el('h2');
+  private readonly help = el('p');
+  private readonly directory = el('a');
+  private readonly list: HTMLElement;
+  private readonly districts: { heading: HTMLElement; id: string }[] = [];
+  private readonly items: Item[] = [];
   private selected = 0;
   private open = false;
   private onPick: (t: WhereTarget) => void = () => {};
   private onClose: () => void = () => {};
 
-  constructor(parent: HTMLElement, content: Content, directoryHref: string, talkable: Set<string>) {
+  constructor(parent: HTMLElement, content: Content, directoryHref: string, talkable: Set<string>, lang: Lang) {
+    // The list is built once, in the same order in both languages; a switch only changes its words.
     const sections: HTMLElement[] = [];
     for (const d of content.districts) {
-      const entries: WhereTarget[] = [
-        ...content.residents.filter((r) => r.district === d.id).map((r) => ({ kind: 'resident' as const, id: r.id, name: r.name, sub: r.role })),
-        ...content.places
-          .filter((p) => p.district === d.id && talkable.has(p.id))
-          .map((p) => ({ kind: 'place' as const, id: p.id, name: p.work ? (content.work.find((w) => w.slug === p.work)?.title ?? p.name) : p.name })),
+      const entries = [
+        ...content.residents.filter((r) => r.district === d.id).map((r) => ({ kind: 'resident' as const, id: r.id })),
+        ...content.places.filter((p) => p.district === d.id && talkable.has(p.id)).map((p) => ({ kind: 'place' as const, id: p.id })),
       ];
       if (!entries.length) continue;
-      sections.push(el('h3', {}, d.name));
-      for (const t of entries) {
-        const sub = 'sub' in t ? (t as { sub: string }).sub : '';
-        const button = el('button', { class: 'where-item', type: 'button', role: 'option' }, t.name, sub ? el('small', {}, sub) : null);
-        const target: WhereTarget = { kind: t.kind, id: t.id, name: t.name };
+      const heading = el('h3');
+      this.districts.push({ heading, id: d.id });
+      sections.push(heading);
+      for (const { kind, id } of entries) {
+        const name = el('span');
+        const role = kind === 'resident' ? el('small') : null;
+        const button = el('button', { class: 'where-item', type: 'button', role: 'option' }, name, role);
+        const target: WhereTarget = { kind, id, name: '' };
         button.addEventListener('click', () => this.pick(target));
-        this.items.push({ button, target });
+        this.items.push({ button, name, role, target });
         sections.push(button);
       }
     }
-    this.root = el(
-      'div',
-      { class: 'where hidden' },
-      el(
-        'div',
-        { class: 'where-card', role: 'dialog', 'aria-label': 'Where is…?' },
-        el('h2', {}, 'Where is…?'),
-        el('p', {}, 'Pick someone or somewhere and an arrow will point the way. ', el('kbd', {}, '↑'), el('kbd', {}, '↓'), ' choose · ', el('kbd', {}, 'E'), ' go · ', el('kbd', {}, 'Esc'), ' close. Or read ', el('a', { href: directoryHref }, 'the directory'), '.'),
-        el('div', { role: 'listbox', 'aria-label': 'Residents and places' }, ...sections),
-      ),
-    );
+    this.list = el('div', { role: 'listbox' }, ...sections);
+    this.card = el('div', { class: 'where-card', role: 'dialog' }, this.heading, this.help, this.list);
+    this.root = el('div', { class: 'where hidden' }, this.card);
     this.root.addEventListener('click', (e) => {
       if (e.target === this.root) this.close();
     });
+    this.setLanguage(lang, content, directoryHref);
     parent.append(this.root);
   }
 
   get isOpen(): boolean {
     return this.open;
+  }
+
+  /** Every word in the new language; the selection and the keyboard focus stay where they are. */
+  setLanguage(lang: Lang, content: Content, directoryHref: string): void {
+    const focused = document.activeElement;
+    this.card.setAttribute('aria-label', s(lang, 'where.title'));
+    this.heading.textContent = s(lang, 'where.title');
+    this.directory.href = directoryHref;
+    this.directory.textContent = s(lang, 'where.directory');
+    this.help.replaceChildren(...rich(s(lang, 'where.help'), { directory: this.directory }));
+    this.list.setAttribute('aria-label', s(lang, 'where.list'));
+    const district = new Map(content.districts.map((d) => [d.id, d.name]));
+    const role = new Map(content.residents.map((r) => [r.id, r.role]));
+    for (const d of this.districts) d.heading.textContent = district.get(d.id) ?? '';
+    for (const it of this.items) {
+      it.target.name = nameFor(it.target.kind, it.target.id, lang);
+      it.name.textContent = it.target.name;
+      if (it.role) it.role.textContent = role.get(it.target.id) ?? '';
+    }
+    // Arabic rows are taller, so the selected one may have moved out of view: bring it back.
+    if (this.open) this.items[this.selected]?.button.scrollIntoView({ block: 'nearest' });
+    // The help line is rebuilt around its link: if the link had the focus, give it back.
+    if (focused instanceof HTMLElement && focused !== document.activeElement && this.root.contains(focused)) {
+      focused.focus({ preventScroll: true });
+    }
   }
 
   show(onPick: (t: WhereTarget) => void, onClose: () => void): void {

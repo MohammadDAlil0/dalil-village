@@ -5,8 +5,8 @@
     "style": "gate",
     "district": "the-gate",
     "pages": [
-      "Dalil Village · قرية دليل · a living guide to Mohammad Saeed Dalil",
-      "Dalil (دليل) means guide. Everyone who lives here stands for a part of Mohammad: the personality, the helpers, the work.",
+      "Dalil Village: a living guide to Mohammad Saeed Dalil.",
+      "Dalil means guide. Everyone who lives here stands for a part of Mohammad: the personality, the helpers, the work.",
       "Memory Lane runs west through the years to the square. Work Street is past the square, up the river path.\nLost in the village? Press Q, pick a name, and an arrow points the way."
     ]
   },
@@ -110,7 +110,7 @@
     "district": "town-square",
     "pages": [
       "A note on the door:\n\"Out building things. Ask Mike what I've been up to, or walk down Work Street. – Mohammad\"",
-      "Nobody's home, but a light is on for visitors.\nThe doormat says أهلاً"
+      "Nobody's home, but a light is on for visitors.\nThe doormat says \"Welcome\"."
     ],
     "links": [
       {
@@ -267,11 +267,7 @@
     "name": "The Blueprint Table",
     "style": "blueprint-table",
     "district": "the-workshop",
-    "pages": [
-      "CONSTRUCTION LOG.\nBuild 1, 13 Dec 2026: the first stones.\nBuild 2, 13 Dec 2026: a new neighbour, new lines.",
-      "Build 1: the Gate and Memory Lane, Town Square, Work Street with all seven buildings, Crew Corner and this Workshop. The first residents moved in, and a plain directory page lists everyone.",
-      "Build 2: the crew now simply introduce themselves, Old Timer plays tawla by the pond, and Mike's paper has an arts and games page."
-    ]
+    "pages": []
   },
   {
     "id": "next-lot",

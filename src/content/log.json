@@ -22,5 +22,15 @@
       "Old Timer, a retired helper, moved in by the pond, with a tawla board.",
       "Mike's paper gained an arts and games page."
     ]
+  },
+  {
+    "build": 3,
+    "date": "2026-12-13",
+    "title": "Two languages, never mixed",
+    "built": [
+      "A language switch: the whole village speaks English or Arabic, one at a time. Press L to switch.",
+      "The village directory in Arabic, linked both ways with the English one.",
+      "The Gate's sign in Arabic too, drawn pixel by pixel."
+    ]
   }
 ]

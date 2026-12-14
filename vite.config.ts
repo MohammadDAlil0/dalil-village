@@ -16,6 +16,7 @@ export default defineConfig({
       input: {
         main: `${root}index.html`,
         directory: `${root}directory/index.html`,
+        'ar-directory': `${root}ar/directory/index.html`,
       },
       output: {
         // Phaser gets its own long-cached chunk, so content and game changes don't invalidate it.

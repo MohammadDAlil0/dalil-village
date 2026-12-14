@@ -6,6 +6,7 @@ import type { Input } from './input.ts';
 import type { Sound } from '../audio/sound.ts';
 import type { UI } from '../ui/index.ts';
 import type { TimeMode } from './lighting.ts';
+import type { Lang } from '../i18n/lang.ts';
 
 export type Shot = { x: number; y: number; mode: TimeMode };
 
@@ -13,8 +14,9 @@ export type Shot = { x: number; y: number; mode: TimeMode };
 const dpr = () => Math.min(2, Math.max(1, window.devicePixelRatio || 1));
 const size = () => ({ width: Math.round(window.innerWidth * dpr()), height: Math.round(window.innerHeight * dpr()) });
 
-export function boot(keys: Input, sound: Sound, ui: UI, shot: Shot | null): Promise<VillageScene> {
-  const scene = new VillageScene(keys, sound);
+/** `lang` reads main.ts's current language: the visitor may switch it while the game loads. */
+export function boot(keys: Input, sound: Sound, ui: UI, shot: Shot | null, lang: () => Lang): Promise<VillageScene> {
+  const scene = new VillageScene(keys, sound, lang);
   scene.ui = ui;
   scene.shot = shot;
   // Development only (stripped from the build): a handle for playtesting from the console.

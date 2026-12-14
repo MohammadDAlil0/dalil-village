@@ -4,6 +4,7 @@
 import type { CharacterArt, PixelSprite, PlaceArt, TerrainPainter } from '../art/types.ts';
 import { stamp, rect } from '../art/draw.ts';
 import { drawText } from '../art/font.ts';
+import { drawWordmark, WORDMARK } from '../art/wordmark.ts';
 import { STYLES, PROPS, type TerrainKind } from '../world/catalog.ts';
 
 const q = new URLSearchParams(location.search);
@@ -114,6 +115,8 @@ async function main() {
             ctx.strokeRect(l.x - 1.5, l.y - 1.5, 3, 3);
           }
         });
+        const ar = art.paintAr;
+        if (ar) figure(row, `${k} (Arabic lettering)`, w, h, (ctx) => ar.call(art, ctx, 0));
       }
     }
   }
@@ -150,6 +153,10 @@ async function main() {
     figure(row, 'font', 300, 30, (ctx) => {
       drawText(ctx, 'DALIL VILLAGE · WORK ST', 2, 2, '#5eead4');
       drawText(ctx, "0123456789 .,'-:!?/&<>+", 2, 12, '#ecebe8');
+    });
+    figure(row, `wordmark (${WORDMARK.w} x ${WORDMARK.h})`, WORDMARK.w + 4, WORDMARK.h + 4, (ctx) => {
+      drawWordmark(ctx, 2, 3, '#0f3d38');
+      drawWordmark(ctx, 1, 2, '#5eead4');
     });
   }
 }

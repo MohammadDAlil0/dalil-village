@@ -16,6 +16,36 @@ export function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
+/**
+ * A UI string (src/i18n/strings.ts) as nodes: "[Key]" becomes <kbd>Key</kbd>, and "{name}"
+ * becomes slots.name (an element, such as a link). Everything else stays plain text. Keys side
+ * by side, such as [W][A][S][D], are one left-to-right group, as on the keyboard, in Arabic too.
+ */
+export function rich(text: string, slots: Readonly<Record<string, Node>> = {}): (Node | string)[] {
+  const out: (Node | string)[] = [];
+  let at = 0;
+  let keys: HTMLElement | null = null;
+  for (const m of text.matchAll(/\[([^\]]+)\]|\{(\w+)\}/g)) {
+    const key = m[1] !== undefined ? el('kbd', {}, m[1]) : null;
+    const node = key ?? slots[m[2]!];
+    if (!node) continue;
+    if (m.index > at) out.push(text.slice(at, m.index));
+    const prev = out.at(-1);
+    if (key && m.index === at && prev instanceof HTMLElement && (prev === keys || prev.tagName === 'KBD')) {
+      if (prev !== keys) {
+        keys = el('span', { class: 'keys', dir: 'ltr' }, prev);
+        out[out.length - 1] = keys;
+      }
+      keys.append(key);
+    } else {
+      out.push(node);
+    }
+    at = m.index + m[0].length;
+  }
+  if (at < text.length) out.push(text.slice(at));
+  return out;
+}
+
 /** True when the visitor asked for less motion. */
 export const reducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -23,10 +53,14 @@ export const reducedMotion = (): boolean => window.matchMedia('(prefers-reduced-
 export const touchOnly = (): boolean =>
   window.matchMedia('(hover: none) and (pointer: coarse)').matches && !window.matchMedia('(any-pointer: fine)').matches;
 
-/** Splits text into user-perceived characters (so Arabic marks and emoji stay whole). */
+/** One segmenter for the page, made on first use (making one is slow the first time); null without Intl.Segmenter. */
+let segmenter: Intl.Segmenter | null | undefined;
+
+/**
+ * Splits text into user-perceived characters (so Arabic marks and emoji stay whole). main.ts calls
+ * it once when the game has loaded, so the first dialog doesn't wait for the segmenter.
+ */
 export function graphemes(text: string): string[] {
-  if (typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
-    return Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text), (s) => s.segment);
-  }
-  return Array.from(text);
+  segmenter ??= typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+  return segmenter ? Array.from(segmenter.segment(text), (s) => s.segment) : Array.from(text);
 }

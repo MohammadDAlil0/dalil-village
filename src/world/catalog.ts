@@ -95,10 +95,11 @@ export function styleCellSolid(def: StyleDef, cx: number, cy: number): boolean {
   return row ? row[cx] === '#' : true;
 }
 
+/** Where a case study stands: the colour of its sign's light. The words are in src/i18n/strings.ts (status.*). */
 export const STATUS = {
-  shipped: { label: 'Shipped', color: '#4ade80' },
-  'ab-test': { label: 'In A/B test', color: '#fbbf24' },
-  scheduled: { label: 'Scheduled in production', color: '#2dd4bf' },
+  shipped: { color: '#4ade80' },
+  'ab-test': { color: '#fbbf24' },
+  scheduled: { color: '#2dd4bf' },
 } as const;
 export type StatusId = keyof typeof STATUS;
 

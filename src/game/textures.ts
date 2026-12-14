@@ -7,6 +7,7 @@ import { PROP_ART } from '../art/props.ts';
 import { PLACE_ART } from '../art/places.ts';
 import { paintTerrain } from '../art/terrain.ts';
 import { STYLES, TILE, type StyleId, type TerrainKind } from '../world/catalog.ts';
+import type { Lang } from '../i18n/lang.ts';
 
 export const TERRAIN_FRAMES = 3;
 
@@ -28,27 +29,41 @@ function addSprite(scene: Phaser.Scene, key: string, sprite: PixelSprite): void 
   names.forEach((n, i) => tex.add(n, 0, i * sprite.w, 0, sprite.w, sprite.h));
 }
 
+/** A place style's frames side by side, as a texture with the frames "0", "1"... */
+function addPlace(scene: Phaser.Scene, key: string, style: StyleId, paint: (ctx: CanvasRenderingContext2D, frame: number) => void): void {
+  const def = STYLES[style];
+  const frames = 'frames' in def ? def.frames : 1;
+  const fw = def.w * TILE;
+  const fh = def.h * TILE + def.overhang;
+  const [c, ctx] = makeCanvas(fw * frames, fh);
+  for (let f = 0; f < frames; f++) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(f * fw, 0, fw, fh);
+    ctx.clip();
+    paint(ctx, f);
+    ctx.restore();
+  }
+  const tex = scene.textures.addCanvas(key, c)!;
+  for (let f = 0; f < frames; f++) tex.add(String(f), 0, f * fw, 0, fw, fh);
+}
+
+/** The texture of a place style in one language: lettered places (the gate) have an Arabic one. */
+export function placeKey(style: StyleId, lang: Lang): string {
+  return lang === 'ar' && PLACE_ART[style].paintAr ? `place:${style}:ar` : `place:${style}`;
+}
+
 export function buildTextures(scene: Phaser.Scene, terrain: TerrainKind[][]): void {
   addSprite(scene, 'visitor', VISITOR);
   for (const [key, art] of Object.entries(CHARACTERS)) addSprite(scene, `char:${key}`, art);
   for (const [kind, art] of Object.entries(PROP_ART)) addSprite(scene, `prop:${kind}`, art);
 
   for (const style of Object.keys(STYLES) as StyleId[]) {
-    const def = STYLES[style];
-    const frames = 'frames' in def ? def.frames : 1;
-    const fw = def.w * TILE;
-    const fh = def.h * TILE + def.overhang;
-    const [c, ctx] = makeCanvas(fw * frames, fh);
-    for (let f = 0; f < frames; f++) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(f * fw, 0, fw, fh);
-      ctx.clip();
-      PLACE_ART[style].paint(ctx, f);
-      ctx.restore();
-    }
-    const tex = scene.textures.addCanvas(`place:${style}`, c)!;
-    for (let f = 0; f < frames; f++) tex.add(String(f), 0, f * fw, 0, fw, fh);
+    const art = PLACE_ART[style];
+    addPlace(scene, `place:${style}`, style, (ctx, f) => art.paint(ctx, f));
+    // Both languages are baked now, so switching only swaps the texture.
+    const ar = art.paintAr;
+    if (ar) addPlace(scene, placeKey(style, 'ar'), style, (ctx, f) => ar.call(art, ctx, f));
   }
 
   const w = (terrain[0]?.length ?? 0) * TILE;

@@ -10,6 +10,7 @@ import type { StyleId } from '../world/catalog.ts';
 import type { ArtLight, PixelSprite, PlaceArt } from './types.ts';
 import { hash2, px, rect, rng, stamp } from './draw.ts';
 import { drawText, textWidth } from './font.ts';
+import { drawWordmark, WORDMARK } from './wordmark.ts';
 import { P } from './palette.ts';
 
 type Ctx = CanvasRenderingContext2D;
@@ -1531,7 +1532,8 @@ function watchtower(ctx: Ctx): void {
 
 // ------------------------------------------------------------------ structures
 
-function gate(ctx: Ctx): void {
+/** The gate, lettered DALIL over VILLAGE, or in Arabic with the wordmark on one line. */
+function gate(ctx: Ctx, arabic: boolean): void {
   // posts on stone footings
   for (const x of [3, 68]) {
     rect(ctx, x, 10, 9, 40, P.wood3);
@@ -1551,11 +1553,11 @@ function gate(ctx: Ctx): void {
   hl(ctx, 2, 11, 76, P.wood2);
   rect(ctx, 12, 15, 56, 2, P.wood2);
   hl(ctx, 12, 17, 56, WOOD.o);
-  // the banner
-  const bx = 17;
+  // the banner: two lines in English; in Arabic one line, so a little wider and shorter
+  const bw = arabic ? WORDMARK.w + 10 : 46;
+  const bh = arabic ? WORDMARK.h + 6 : 21;
+  const bx = Math.floor((80 - bw) / 2);
   const by = 17;
-  const bw = 46;
-  const bh = 21;
   rect(ctx, bx, by, bw, bh, P.teal0);
   vl(ctx, bx, by, bh, TEAL.o);
   vl(ctx, bx + bw - 1, by, bh, TEAL.o);
@@ -1566,10 +1568,15 @@ function gate(ctx: Ctx): void {
     if (notch) px(ctx, bx + i, by + bh - 1, TEAL.o);
     else px(ctx, bx + i, by + bh, P.teal0);
   }
-  const top = 'DALIL';
-  const bottom = 'VILLAGE';
-  drawText(ctx, top, bx + Math.floor((bw - textWidth(top)) / 2), by + 3, P.white);
-  drawText(ctx, bottom, bx + Math.floor((bw - textWidth(bottom)) / 2), by + 12, P.lampTealHot);
+  if (arabic) {
+    // قرية in teal and دليل in white, as VILLAGE and DALIL are in English
+    drawWordmark(ctx, bx + Math.floor((bw - WORDMARK.w) / 2), by + 3, P.lampTealHot, P.white);
+  } else {
+    const top = 'DALIL';
+    const bottom = 'VILLAGE';
+    drawText(ctx, top, bx + Math.floor((bw - textWidth(top)) / 2), by + 3, P.white);
+    drawText(ctx, bottom, bx + Math.floor((bw - textWidth(bottom)) / 2), by + 12, P.lampTealHot);
+  }
   for (const x of [bx + 2, bx + bw - 3]) px(ctx, x, by, P.ink);
   // teal lanterns on the posts
   for (const x of [5, 70]) {
@@ -1891,7 +1898,8 @@ export const PLACE_ART: Record<StyleId, PlaceArt> = {
     lights: [{ x: 24, y: 19, radius: 30, color: 'warm', flicker: true }],
   },
   gate: {
-    paint: framed(80, gate),
+    paint: framed(80, (ctx) => gate(ctx, false)),
+    paintAr: framed(80, (ctx) => gate(ctx, true)),
     lights: [
       { x: 7, y: 24, radius: 26, color: 'teal' },
       { x: 72, y: 24, radius: 26, color: 'teal' },

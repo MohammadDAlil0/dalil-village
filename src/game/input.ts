@@ -1,7 +1,7 @@
 // Keyboard input for the whole page, in one place. Physical key codes, so W A S D
 // work on any keyboard layout. Held keys drive walking; presses drive everything else.
 
-export type Action = 'interact' | 'cancel' | 'sound' | 'where' | 'time' | 'up' | 'down' | 'left' | 'right';
+export type Action = 'interact' | 'cancel' | 'sound' | 'where' | 'time' | 'lang' | 'up' | 'down' | 'left' | 'right';
 
 const MOVE: Record<string, 'up' | 'down' | 'left' | 'right'> = {
   KeyW: 'up',
@@ -23,6 +23,7 @@ const PRESS: Record<string, Action> = {
   KeyM: 'sound',
   KeyQ: 'where',
   KeyN: 'time',
+  KeyL: 'lang', // English or Arabic: handled in main.ts, before the scene, the dialog or "Where is…?"
 };
 
 export class Input {

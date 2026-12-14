@@ -4,11 +4,13 @@ Dalil Village (قرية دليل) is a small pixel village in the browser and a 
 (دليل) means guide. Every resident stands for a part of Mohammad: Saeed is the personality, Mike knows last month's
 news, the crew are Mohammad's Claude agents, Old Timer is a retired helper, and Claude builds the village. The seven
 buildings on Work Street are the case studies on [Mohammad's portfolio](https://mohammaddalil0.github.io/). The
-village keeps growing, a little at a time. This file says where everything is, who lives here, and how to add more
-without breaking the walk.
+village keeps growing, a little at a time. It speaks English or Arabic, one at a time and never mixed: L, or the
+switch on the title card or in the top bar, changes every word, the gate's sign included. This file says where
+everything is, who lives here, and how to add more without breaking the walk.
 
-All words and the map live in `src/content/` (see [ARCHITECTURE.md](ARCHITECTURE.md) for the code). Change what
-someone says there, never in game code, and run `npm run check` after every change.
+All words and the map live in `src/content/`: English in the JSON files, Arabic in `src/content/ar/` (see
+[ARCHITECTURE.md](ARCHITECTURE.md) for the code, and [CONTRIBUTING.md](CONTRIBUTING.md#two-languages) for writing in
+both languages). Change what someone says there, never in game code, and run `npm run check` after every change.
 
 ## The walk, district by district
 
@@ -32,7 +34,7 @@ District ids are also the section anchors on the directory page, so they must ne
 ## The map
 
 `src/content/map.txt` is 56 columns x 40 rows (the limits are 40-60 x 30-45). One character per tile, no spaces.
-Rows and columns below count from 1, as `npm run check` does; they are as of Build 2, so find things by their
+Rows and columns below count from 1, as `npm run check` does; they are as of Build 3, so find things by their
 character in `map.txt` rather than trusting a number.
 
 ```
@@ -119,26 +121,31 @@ example signposts placed by coordinates) rather than a second character scheme.
 
 ## Residents
 
-| Resident (`id`) | Where | Stands for | Talks about | Link |
-| --- | --- | --- | --- | --- |
-| Saeed (`saeed`) | Town Square, by the Mirror Pool | Mohammad's personality (Saeed is the middle name, "happy") | three short points on how Mohammad works, then a fourth; a proverb | About Mohammad |
-| Mike (`mike`) | Town Square, beside the bench | what Mohammad did last month | The Monthly Dalil: work news, a little game, this village | the newest case study |
-| Portfolio Keeper (`portfolio-keeper`) | Work Street, south verge by No. 7 | the agent that keeps the portfolio true and current | tending the portfolio gently, measuring twice, Mohammad decides, lot 8 | all case studies |
-| Sentry Watch (`sentry-watch`) | Crew Corner, by the watchtower | the agent that watches the live app for errors | saying each thing once, never crying wolf | none |
-| Idea Brief (`idea-brief`) | Crew Corner, by the reading room | the agent that brings ideas from outside | short summaries, Arabic on request | none |
-| Exposure Check (`exposure-check`) | Crew Corner, by the locksmith | the agent that checks for leaked secrets | never opens or fixes, Mohammad decides | none |
-| Memory Tidy (`memory-tidy`) | Crew Corner, by the archive | the agent that tidies Claude's out-of-date notes | changes only what is approved, files old notes gently | none |
-| Scribe (`scribe`) | The Workshop yard | the helper that drafts commit messages | drafts, never commits or pushes | none |
-| Courier (`courier`) | The Workshop yard | the helper that writes handoff notes | packing long talks into short notes, nothing sensitive | none |
-| Claude (`claude`) | The Workshop, at the blueprint table | the builder | Mohammad as partner, Claude as CTO, briefs for builder sessions, the lamps | GitHub |
-| Old Timer (`old-timer`) | Memory Lane, beside the Retired Bench | a retired helper | who he is, that he is retired, his tawla board | none |
+| Resident (`id`) | In Arabic | Where | Stands for | Talks about | Link |
+| --- | --- | --- | --- | --- | --- |
+| Saeed (`saeed`) | سعيد | Town Square, by the Mirror Pool | Mohammad's personality (Saeed is the middle name, "happy") | three short points on how Mohammad works, then a fourth; a proverb | About Mohammad |
+| Mike (`mike`) | مايك | Town Square, beside the bench | what Mohammad did last month | The Monthly Dalil: work news, a little game, this village | the newest case study |
+| Portfolio Keeper (`portfolio-keeper`) | أمين | Work Street, south verge by No. 7 | the agent that keeps the portfolio true and current | tending the portfolio gently, measuring twice, Mohammad decides, lot 8 | all case studies |
+| Sentry Watch (`sentry-watch`) | يقظان | Crew Corner, by the watchtower | the agent that watches the live app for errors | saying each thing once, never crying wolf | none |
+| Idea Brief (`idea-brief`) | نُبذة | Crew Corner, by the reading room | the agent that brings ideas from outside | short summaries, Arabic on request | none |
+| Exposure Check (`exposure-check`) | كتوم | Crew Corner, by the locksmith | the agent that checks for leaked secrets | never opens or fixes, Mohammad decides | none |
+| Memory Tidy (`memory-tidy`) | ذكرى | Crew Corner, by the archive | the agent that tidies Claude's out-of-date notes | changes only what is approved, files old notes gently | none |
+| Scribe (`scribe`) | الكاتب | The Workshop yard | the helper that drafts commit messages | drafts, never commits or pushes | none |
+| Courier (`courier`) | الساعي | The Workshop yard | the helper that writes handoff notes | packing long talks into short notes, nothing sensitive | none |
+| Claude (`claude`) | كلود | The Workshop, at the blueprint table | the builder | Mohammad as partner, Claude as CTO, briefs for builder sessions, the lamps | GitHub |
+| Old Timer (`old-timer`) | أبو زهر | Memory Lane, beside the Retired Bench | a retired helper | who he is, that he is retired, his tawla board | none |
 
 The crew introduce themselves: who they are and what kind of helper each one is, in their own manner, with their
 privacy lines and "Mohammad decides" (see Content rules). Old Timer just introduces himself; he/him is fine for him.
 
+In Arabic every resident has one name, from `src/content/glossary.ts`, which also gives each a grammatical gender.
+The crew's Arabic names are ordinary words that fit the job: يقظان (wakeful), نُبذة (a brief), كتوم (tight-lipped),
+ذكرى (a memory) and أمين (trustworthy, and a keeper). Old Timer is أبو زهر: zahr are the tawla dice.
+
 ## Places
 
-- **The Gate** shows the village sign, what "Dalil" means and the way in; Q is mentioned for lost visitors. The
+- **The Gate** shows the village sign, what "Dalil" means and the way in; Q is mentioned for lost visitors. Its
+  banner reads DALIL VILLAGE in English and قرية دليل in Arabic, drawn as a pixel grid (`src/art/wordmark.ts`). The
   **signpost to the portfolio** beside it is the fast exit.
 - **Memory Lane**, walked from the Gate: university (B.S. Informatics Engineering, Aleppo University), the **ICPC
   Monument** (worded exactly as the portfolio states it, linking the ICPC profile), the freelance years, a bridge
@@ -151,60 +158,77 @@ privacy lines and "Mohammad decides" (see Content rules). Old Timer just introdu
 - **Crew Corner**: the **Crew Corner sign** at the foot of the hill, the **Reading Room**, the **Locksmith**, the
   **Archive** (one page each), the **Watchtower** (scenery: no pages, so no prompt) and the hidden **Quiet Corner**
   in the north-east glade, which links Mohammad's GitHub.
-- **The Workshop**: the **Workshop** door, the **Blueprint Table** (the construction log, kept in step with
-  `log.json`) and **The Empty Lot**, reserved for what comes next.
+- **The Workshop**: the **Workshop** door, the **Blueprint Table** (the construction log: the table reads
+  `log.json`, in each language) and **The Empty Lot**, reserved for what comes next.
 
 ## How dialog and links work
 
 - A resident or place talks if it has `pages` (or, for Work Street, a `work` slug). The prompt reads "Talk to
   *name*" for residents and the place's name for places; Work Street prompts show the case study's title with its
   status colour.
-- Up to 3 pages, up to 300 characters each. `\n` starts a new line. Residents speak in the first person, short
-  lines, and refer to Mohammad by name.
+- Up to 3 pages, up to 300 characters each (375 in Arabic). `\n` starts a new line. Residents speak in the first
+  person, short lines, and refer to Mohammad by name.
 - `links` appear as choices after the last page. Only these are allowed: the portfolio home and its `#about`,
   `#work`, `#timeline`, `#skills`, `#contact` anchors, the seven case-study pages, the GitHub profile and the ICPC
-  profile. `npm run check` rejects anything else.
+  profile. `npm run check` rejects anything else. Every one opens an English page, so in Arabic the dialog and the
+  directory add (بالإنجليزية) after the label.
 - Work Street buildings have no `pages` or `links` in `places.json`: their dialog is built from `work.json` (title,
   status and period, the summary, the flavor line) and always ends with "Open case study".
 - "Where is...?" (Q) lists every resident and every place that talks, by district; picking one shows an arrow. The
-  directory page renders the same files as plain text, so end every line with punctuation: lines are joined there.
-- Arabic: the dialog sets each line's direction from its first letter, so never start a line with Arabic; put it at
-  the end of a line or in parentheses. Ask Mohammad to check any new Arabic before it ships. In use today: the
-  village name قرية دليل, guide دليل, welcome أهلاً وسهلاً and أهلاً, happy سعيد, in Arabic? بالعربي؟ and the
-  proverb خير الكلام ما قلّ ودلّ ("the best words are few and point the way").
+  two directory pages, `directory/` in English and `ar/directory/` in Arabic, render the same files as plain text,
+  so end every line with punctuation (Arabic punctuation in Arabic): lines are joined there.
+- Each language is whole: English text never holds Arabic script, and Arabic keeps Latin only for a short list of
+  product names and key names. Lines that explain an Arabic word to English readers (the Gate's "Dalil means guide",
+  Saeed's name, Idea Brief's offer) are written fresh in Arabic, not translated; Saeed's proverb is in his Arabic:
+  خير الكلام ما قلّ ودلّ. The direction comes from the language, never from a line's first letter, so an Arabic line
+  may start with a Latin name. See [CONTRIBUTING.md](CONTRIBUTING.md#arabic-style).
 
 ## How to add things
 
+Everything below is written twice: the English first, then its Arabic in the overlay of the same name in
+`src/content/ar/`, with stamps ([CONTRIBUTING.md](CONTRIBUTING.md#add-or-change-content-step-by-step) has the steps).
+A new name goes into `src/content/glossary.ts` first.
+
 **A resident.** Add an entry to `residents.json` (`id` equal to the `sprite` key, `name`, `role`, `district`,
-`pages`, optional `links` and `facing`), draw the character in `src/art/characters.ts` if it is new, pick a free
-lowercase letter, add it to `legend.json` with `"on"` set to the ground it stands on, and put it on the map beside a
-road (the Workshop yard, the square and the glade at the top of the hill still have room), with a lantern `$`
-next to it. Run `npm run check`, then walk there.
+`pages`, optional `links` and `facing`) and its Arabic to `ar/residents.json` (`name`, `role`, `pages` and the link
+labels), draw the character in `src/art/characters.ts` if it is new, pick a free lowercase letter, add it to
+`legend.json` with `"on"` set to the ground it stands on, and put it on the map beside a road (the Workshop yard, the
+square and the glade at the top of the hill still have room), with a lantern `$` next to it. Run `npm run check`,
+then walk there.
 
 **A place or building.** Pick a style and its footprint from `src/world/catalog.ts` and a free capital. Fill exactly
 that rectangle; the tile in front of a door must be walkable. Keep a 1-tile gap to other buildings and bushes on the
 tiles its roof hides. Add the place to `places.json` (`id`, `name`, `style`, `district`, `pages`, optional `links`)
-and the character to `legend.json`. A place with no pages is scenery.
+and its Arabic to `ar/places.json` (`name`, and `pages` and link labels if it has them), and the character to
+`legend.json`. A place with no pages is scenery, but its name is still translated. Lettering drawn on a place's art
+needs an Arabic version too (`paintAr`, as the gate has), never Arabic in the pixel font.
 
 **A new case study (No. 8).** Lot 8 waits past the hill path, on Work Street's north side, the same 5 x 4 as the
 other buildings. Add the case study to `work.json` (exact title, status and period from the portfolio, a
-third-person summary from its public summary, a flavor line, `order` 8); add the building to `places.json` (`id` and
-`work` = the slug); replace the lot's flowerbeds, flowers, stakes and `Y` with `8`; add `8` to `legend.json`; remove
-`lot-8` and `Y`. Keep the rows above the lot free of residents (the new roof covers them). Then update the Work
-Street sign, the Keeper's last page and the next edition of Mike's paper. For case studies 9 and up: run a road
-south from Work Street's east end through the hedge, along a second row in the meadow east of the pond (buildings
-on its north side), and hedge that meadow off from Memory Lane first so it never becomes a shortcut from the Gate.
+third-person summary from its public summary, a flavor line, `order` 8) and its Arabic to `ar/work.json` (`title`,
+`period`, `summary`, `flavor`); add the building to `places.json` (`id` and `work` = the slug) and its name to
+`ar/places.json`; replace the lot's flowerbeds, flowers, stakes and `Y` with `8`; add `8` to `legend.json`; remove
+`lot-8` and `Y`, in `places.json` and `ar/places.json`. Keep the rows above the lot free of residents (the new roof
+covers them). Then update the Work Street sign, the Keeper's last page and the next edition of Mike's paper, in both
+languages. For case studies 9 and up: run a road south from Work Street's east end through the hedge, along a second
+row in the meadow east of the pond (buildings on its north side), and hedge that meadow off from Memory Lane first so
+it never becomes a shortcut from the Gate.
 
 **A new build.** Add an entry to `log.json` (the next `build` number, the date, a title, and what was built, said in
-kind) and the same news to the Blueprint Table's pages.
+kind) and its Arabic to `ar/log.json`, keyed by the build number. The Blueprint Table writes its pages from the log in
+each language: page 1 lists every build, then the two newest builds get a page each. The directories list them all.
 
 ## Things that go stale
 
-- Mike's three pages: a new issue of The Monthly Dalil every month (the month just gone; dates without a time zone).
-- The Blueprint Table: mirrors `log.json`; at three pages, the oldest build drops off.
+- Mike's three pages, in both languages: a new issue of The Monthly Dalil every month (the month just gone; dates
+  without a time zone).
+- Not the Blueprint Table: it reads `log.json`, shows the two newest builds in full, and leaves the older ones'
+  lines to the directories.
 - The Portfolio Keeper's last page and the Work Street sign: the newest case study, lot 8.
 - The crew's lines, Old Timer and the Retired Bench: when the crew changes. They stay introductions.
 - The Empty Lot's sign: once something is built there, give the next lot the sign.
+- Every Arabic string, whenever its English changes: `npm run check` lists it as stale until it is read again,
+  fixed and re-stamped.
 
 ## Room to grow
 
@@ -223,6 +247,8 @@ kind) and the same news to the Blueprint Table's pages.
 - No photos, phone, address, e-mail or time zones.
 - Mohammad's agents only introduce themselves: what kind of helper each one is, in their own manner. Never their
   schedules, output or limits, the crew's history, or what they found.
-- Refer to Mohammad by name, never by a pronoun.
+- Refer to Mohammad by name, never by a pronoun (in Arabic, attached pronouns included; see
+  [CONTRIBUTING.md](CONTRIBUTING.md#arabic-style)).
+- Both languages say the same things: the Arabic never says more than the English, or says it more strongly.
 - All art and sound are made in code; nothing is downloaded or loaded from other sites.
 - When in doubt, leave it out.

@@ -7,13 +7,8 @@ import type { ArtLight } from '../art/types.ts';
 import { PROPS, TILE, type LightColor } from '../world/catalog.ts';
 import type { World } from '../world/layout.ts';
 
+/** The time of day the light follows. Each mode's name is in src/i18n/strings.ts (time.*). */
 export type TimeMode = 'clock' | 'dusk' | 'night' | 'day';
-export const TIME_LABEL: Record<TimeMode, string> = {
-  clock: 'your local time',
-  dusk: 'dusk',
-  night: 'night',
-  day: 'day',
-};
 
 interface WorldLight extends ArtLight {
   /** Light-map strength multiplier. */

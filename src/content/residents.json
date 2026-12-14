@@ -19,9 +19,9 @@
     "district": "town-square",
     "facing": "down",
     "pages": [
-      "Hello, and welcome! أهلاً وسهلاً\nI'm Saeed: Mohammad's middle name, and the personality that comes with it.\nSaeed (سعيد) means happy. I take that seriously.",
+      "Hello, and welcome!\nI'm Saeed: Mohammad's middle name, and the personality that comes with it.\nSaeed means happy. I take that seriously.",
       "How Mohammad works, in three points:\n1. Keep it short. Three points beat a long report.\n2. Say it once. If nothing changed, don't say it again.\n3. Before inventing a new way, check how it's already done.",
-      "That's three. Mohammad would stop there, so I will too.\nWell, one more: when in doubt, leave it out.\nThe best words are few and point the way: خير الكلام ما قلّ ودلّ"
+      "That's three. Mohammad would stop there, so I will too.\nWell, one more: when in doubt, leave it out.\nThe best words are few and point the way."
     ],
     "links": [
       {
@@ -89,7 +89,7 @@
     "facing": "down",
     "pages": [
       "Welcome to the reading room. I'm Idea Brief.\nI bring Mohammad ideas from outside: published papers and engineering posts, read closely and told briefly.",
-      "A good idea fits on a page. A great one fits on a napkin.\nWant it in Arabic? بالعربي؟\nWhat I bring Mohammad stays in this room."
+      "A good idea fits on a page. A great one fits on a napkin.\nWant it in Arabic? I can do that too.\nWhat I bring Mohammad stays in this room."
     ]
   },
   {
@@ -137,7 +137,7 @@
     "district": "the-workshop",
     "facing": "down",
     "pages": [
-      "Parcel for the next shift! I'm the Courier.\nWhen a conversation gets long, I pack it into a short handoff note, so a fresh agent can pick up the work where it stopped.",
+      "Parcel for whoever carries on! I'm the Courier.\nWhen a conversation gets long, I pack it into a short handoff note, so a fresh agent can pick up the work where it stopped.",
       "Before I seal it, I take out anything sensitive.\nLight bag, short note, nothing private."
     ]
   },

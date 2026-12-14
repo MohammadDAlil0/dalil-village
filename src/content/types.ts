@@ -28,6 +28,11 @@ export interface District {
 export interface Resident {
   id: string;
   name: string;
+  /**
+   * Arabic only (src/content/ar/residents.json): the name after a preposition, where Arabic
+   * declines it, as in «تحدّث مع أبي زهر» for أبو زهر. The "Talk to" prompt uses it; without it, name.
+   */
+  nameGen?: string;
   /** A few words: "Mohammad's personality", "the lookout". */
   role: string;
   /** Key of a character in src/art/characters.ts. */
@@ -47,7 +52,10 @@ export interface Place {
   district: string;
   /** For Work Street buildings: the slug of a case study in work.json. Its dialog is built from that entry. */
   work?: string;
-  /** Dialog for signs, doors and monuments (1 to 3 pages). Places without pages are scenery. */
+  /**
+   * Dialog for signs, doors and monuments (1 to 3 pages). Places without pages are scenery.
+   * The Blueprint Table keeps "pages": [] here: its pages are written from log.json (load.ts).
+   */
   pages?: string[];
   links?: Link[];
 }
@@ -79,7 +87,6 @@ export interface LogEntry {
 
 export interface Site {
   name: string;
-  nameAr: string;
   tagline: string;
   /** One line on what this is, for the title card and the page description. */
   about: string;
